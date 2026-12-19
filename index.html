@@ -1,0 +1,2997 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="EH" />
+  <meta name="theme-color" id="metaThemeColor" content="#090c14" />
+  <title>EH — English Hub</title>
+
+  <!-- Inline SVG Favicon (Diagonal US / UK Flag Squircle) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Cdefs%3E%3CclipPath id='u'%3E%3Cpolygon points='0,0 36,0 0,36'/%3E%3C/clipPath%3E%3CclipPath id='k'%3E%3Cpolygon points='36,0 36,36 0,36'/%3E%3C/clipPath%3E%3C/defs%3E%3Cg clip-path='url(%23u)'%3E%3Crect width='36' height='36' fill='%23fff'/%3E%3Crect y='0' width='36' height='3.2' fill='%23d92d20'/%3E%3Crect y='6.4' width='36' height='3.2' fill='%23d92d20'/%3E%3Crect y='12.8' width='36' height='3.2' fill='%23d92d20'/%3E%3Crect y='19.2' width='36' height='3.2' fill='%23d92d20'/%3E%3Crect y='25.6' width='36' height='3.2' fill='%23d92d20'/%3E%3Crect y='32' width='36' height='4' fill='%23d92d20'/%3E%3Crect width='18' height='19.2' fill='%231d3557'/%3E%3C/g%3E%3Cg clip-path='url(%23k)'%3E%3Crect width='36' height='36' fill='%23012169'/%3E%3Cpath d='M0,0 L36,36 M36,0 L0,36' stroke='%23fff' stroke-width='6.5'/%3E%3Cpath d='M0,0 L36,36 M36,0 L0,36' stroke='%23c8102e' stroke-width='2.6'/%3E%3Cpath d='M18,0 V36 M0,18 H36' stroke='%23fff' stroke-width='8.5'/%3E%3Cpath d='M18,0 V36 M0,18 H36' stroke='%23c8102e' stroke-width='4.6'/%3E%3C/g%3E%3Cline x1='0' y1='36' x2='36' y2='0' stroke='%23fff' stroke-width='1.6'/%3E%3C/svg%3E" />
+
+  <!-- Official Telegram Mini App SDK (gracefully falls back in standard browsers) -->
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+
+  <style>
+    /* =========================================================================
+       1. DESIGN TOKENS & RESET (APPLE iOS / macOS + TELEGRAM SAFE AREAS)
+       ========================================================================= */
+    :root {
+      color-scheme: dark;
+      --bg: #090c14;
+      --surface: rgba(20, 26, 42, 0.86);
+      --surface-solid: #131929;
+      --surface-2: rgba(255, 255, 255, 0.075);
+      --border: rgba(255, 255, 255, 0.10);
+      --text: #f5f7ff;
+      --muted: #98a3be;
+      --accent: #0a84ff;
+      --accent-soft: rgba(10, 132, 255, 0.18);
+      --green: #30d158;
+      --green-soft: rgba(48, 209, 88, 0.18);
+      --amber: #ff9f0a;
+      --amber-soft: rgba(255, 159, 10, 0.18);
+      --red: #ff453a;
+      --red-soft: rgba(255, 69, 58, 0.18);
+      --indigo: #5e5ce6;
+      --shadow: 0 12px 32px rgba(0, 0, 0, 0.42);
+      --nav-glass: rgba(16, 22, 38, 0.82);
+      --seg-bg: rgba(255, 255, 255, 0.07);
+      --seg-active: #232d4b;
+      --glare: rgba(255, 255, 255, 0.16);
+      --glow-op: 0.24;
+      --safe-top: max(env(safe-area-inset-top, 0px), var(--tg-content-safe-area-inset-top, 0px), var(--tg-safe-area-inset-top, 0px));
+      --safe-bottom: max(env(safe-area-inset-bottom, 0px), var(--tg-safe-area-inset-bottom, 0px));
+      --font: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", "Helvetica Neue", sans-serif;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    [data-theme="light"] {
+      color-scheme: light;
+      --bg: #f2f4f8;
+      --surface: rgba(255, 255, 255, 0.88);
+      --surface-solid: #ffffff;
+      --surface-2: rgba(15, 23, 42, 0.06);
+      --border: rgba(15, 23, 42, 0.09);
+      --text: #0f172a;
+      --muted: #64748b;
+      --accent: #007aff;
+      --accent-soft: rgba(0, 122, 255, 0.12);
+      --green: #28cd41;
+      --green-soft: rgba(40, 205, 65, 0.15);
+      --amber: #ff9500;
+      --amber-soft: rgba(255, 149, 0, 0.15);
+      --red: #ff3b30;
+      --red-soft: rgba(255, 59, 48, 0.14);
+      --indigo: #5856d6;
+      --shadow: 0 10px 28px rgba(15, 23, 42, 0.08);
+      --nav-glass: rgba(255, 255, 255, 0.84);
+      --seg-bg: rgba(15, 23, 42, 0.06);
+      --seg-active: #ffffff;
+      --glare: rgba(255, 255, 255, 0.65);
+      --glow-op: 0.14;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      overflow-x: clip;
+      width: 100%;
+      max-width: 100%;
+      margin: 0;
+      padding: 0;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+      -webkit-tap-highlight-color: transparent;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    button, input, select {
+      font-family: inherit;
+      color: var(--text);
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: none;
+      padding: 0;
+    }
+
+    svg.ic {
+      display: inline-block;
+      vertical-align: middle;
+      flex-shrink: 0;
+      pointer-events: none;
+    }
+
+    .tabular { font-variant-numeric: tabular-nums; }
+    .hidden { display: none !important; }
+
+    /* =========================================================================
+       2. AMBIENT GLOW (z-index: 0, pointer-events: none)
+       ========================================================================= */
+    #ambient-glow {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+      opacity: var(--glow-op);
+      transition: opacity 0.45s ease;
+    }
+
+    .glow-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(88px);
+      transition: background 0.7s ease;
+      will-change: transform;
+    }
+
+    .orb-1 {
+      width: 56vw; height: 56vw; max-width: 460px; max-height: 460px;
+      top: -15%; left: -12%;
+      background: var(--g1, #0a84ff);
+      animation: orbA 22s ease-in-out infinite alternate;
+    }
+    .orb-2 {
+      width: 46vw; height: 46vw; max-width: 400px; max-height: 400px;
+      top: 18%; right: -14%;
+      background: var(--g2, #5e5ce6);
+      animation: orbB 26s ease-in-out infinite alternate;
+    }
+    .orb-3 {
+      width: 42vw; height: 42vw; max-width: 360px; max-height: 360px;
+      bottom: -14%; left: 20%;
+      background: var(--g3, #30d158);
+      animation: orbC 30s ease-in-out infinite alternate;
+    }
+
+    body[data-tab="cards"]      { --g1: #0a84ff; --g2: #5e5ce6; --g3: #30d158; }
+    body[data-tab="listening"]  { --g1: #bf5af2; --g2: #0a84ff; --g3: #5e5ce6; }
+    body[data-tab="practice"]   { --g1: #30b0c7; --g2: #0a84ff; --g3: #5e5ce6; }
+    body[data-tab="daily"]      { --g1: #ff9f0a; --g2: #ff375f; --g3: #ffd60a; }
+    body[data-tab="dictionary"] { --g1: #30d158; --g2: #30b0c7; --g3: #0a84ff; }
+    body.focus-mode             { --g1: #312e81; --g2: #5e5ce6; --g3: #1e1b4b; }
+
+    @keyframes orbA { from { transform: translate3d(0,0,0) scale(1); } to { transform: translate3d(4vw,3vh,0) scale(1.06); } }
+    @keyframes orbB { from { transform: translate3d(0,0,0) scale(1); } to { transform: translate3d(-4vw,4vh,0) scale(1.08); } }
+    @keyframes orbC { from { transform: translate3d(0,0,0) scale(1); } to { transform: translate3d(3vw,-3vh,0) scale(1.05); } }
+
+    .app-shell {
+      position: relative;
+      z-index: 1;
+      overflow-x: clip;
+      width: 100%;
+      max-width: 100%;
+      min-height: 100vh;
+    }
+
+    /* =========================================================================
+       3. TOP GLASS HEADER (z-index: 20, CLEAN STATIC LOGO, ZERO OVERLAPS)
+       ========================================================================= */
+    .top-header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      width: 100%;
+      background: var(--surface);
+      backdrop-filter: blur(22px) saturate(180%);
+      -webkit-backdrop-filter: blur(22px) saturate(180%);
+      border-bottom: 1px solid var(--border);
+      padding-top: var(--safe-top);
+    }
+
+    .top-header-inner {
+      width: 100%;
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .brand-logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      flex-shrink: 0;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    .brand-svg {
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      display: block;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.26);
+      flex-shrink: 0;
+    }
+
+    .brand-text {
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .combo-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      height: 32px;
+      padding: 0 8px;
+      border-radius: 999px;
+      background: var(--amber-soft);
+      color: var(--amber);
+      font-size: 12px;
+      font-weight: 800;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .progress-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      height: 34px;
+      padding: 0 9px 0 6px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: transform 0.14s ease;
+    }
+    .progress-pill:active { transform: scale(0.95); }
+
+    .ring-mini {
+      width: 19px;
+      height: 19px;
+      transform: rotate(-90deg);
+      flex-shrink: 0;
+    }
+    .ring-track { fill: none; stroke: var(--border); stroke-width: 3.6; }
+    .ring-fill { fill: none; stroke: var(--green); stroke-width: 3.6; stroke-linecap: round; transition: stroke-dashoffset 0.35s var(--ease); }
+
+    .icon-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: transform 0.14s ease, background-color 0.15s ease, color 0.15s ease;
+    }
+    .icon-btn:hover { background: var(--accent-soft); color: var(--accent); }
+    .icon-btn:active { transform: scale(0.92); }
+    .icon-btn.accent {
+      background: var(--accent);
+      border-color: transparent;
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(10, 132, 255, 0.34);
+    }
+    .icon-btn.accent:hover { color: #ffffff; opacity: 0.92; }
+
+    @media (max-width: 360px) {
+      .top-header-inner { padding: 8px 8px; }
+      .header-actions { gap: 4px; }
+      .icon-btn { width: 32px; height: 32px; }
+      .progress-pill { height: 32px; padding: 0 7px 0 5px; font-size: 11px; }
+    }
+
+    /* =========================================================================
+       4. MAIN SCROLL AREA & FLOATING GLASS PILL BOTTOM TAB BAR (z-index: 30)
+       ========================================================================= */
+    .app-main {
+      overflow-x: clip;
+      width: 100%;
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 12px 12px calc(104px + var(--safe-bottom));
+    }
+
+    .tab-panel { display: none; width: 100%; }
+    .tab-panel.active { display: block; animation: fadeSlide 0.2s var(--ease); }
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .floating-tabbar {
+      position: fixed;
+      bottom: max(12px, var(--safe-bottom));
+      left: 12px;
+      right: 12px;
+      max-width: 500px;
+      margin: 0 auto;
+      z-index: 30;
+      border-radius: 28px;
+      padding: 6px;
+      background: var(--nav-glass);
+      backdrop-filter: blur(26px) saturate(190%);
+      -webkit-backdrop-filter: blur(26px) saturate(190%);
+      border: 1px solid var(--border);
+      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    }
+
+    .tabbar-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 2px;
+    }
+
+    .tab-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      padding: 7px 2px;
+      border-radius: 22px;
+      color: var(--muted);
+      transition: color 0.18s ease, background-color 0.2s ease, transform 0.14s ease;
+    }
+    .tab-btn:active { transform: scale(0.93); }
+    .tab-btn.active {
+      color: var(--accent);
+      background: var(--accent-soft);
+    }
+    .tab-lbl {
+      font-size: 10.5px;
+      font-weight: 700;
+      line-height: 1.15;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 100%;
+    }
+
+    /* =========================================================================
+       5. FOCUS MODE TOP BAR (display: none WHEN INACTIVE, z-index: 50 ACTIVE)
+       ========================================================================= */
+    .focus-bar {
+      display: none;
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 50;
+      background: var(--surface);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border-bottom: 1px solid var(--border);
+      padding-top: var(--safe-top);
+      flex-direction: column;
+    }
+
+    body.focus-mode .focus-bar { display: flex; }
+    body.focus-mode .top-header,
+    body.focus-mode .floating-tabbar,
+    body.focus-mode .deck-carousel,
+    body.focus-mode .card-toolbar { display: none !important; }
+    body.focus-mode .app-main {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding-top: calc(70px + var(--safe-top));
+      padding-bottom: calc(28px + var(--safe-bottom));
+      max-width: 580px;
+    }
+
+    .focus-prog-track { width: 100%; height: 3px; background: var(--surface-2); }
+    .focus-prog-fill { height: 100%; background: var(--indigo); transition: width 0.3s var(--ease); }
+    .focus-bar-row {
+      max-width: 580px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    /* =========================================================================
+       6. SHARED UI COMPONENTS & SLIDING SEGMENTED CONTROL
+       ========================================================================= */
+    .surface {
+      background: var(--surface-solid);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 16px;
+      box-shadow: var(--shadow);
+      width: 100%;
+    }
+
+    .seg-control {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      padding: 4px;
+      border-radius: 14px;
+      background: var(--seg-bg);
+      border: 1px solid var(--border);
+      margin-bottom: 12px;
+    }
+
+    .seg-slider {
+      position: absolute;
+      top: 4px;
+      bottom: 4px;
+      left: 4px;
+      width: calc(50% - 4px);
+      border-radius: 10px;
+      background: var(--seg-active);
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.18);
+      transition: transform 0.25s var(--ease);
+      pointer-events: none;
+    }
+    .seg-control[data-pos="1"] .seg-slider { transform: translateX(100%); }
+
+    .seg-btn {
+      position: relative;
+      z-index: 1;
+      padding: 9px 10px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--muted);
+      transition: color 0.18s ease;
+    }
+    .seg-btn.active { color: var(--text); }
+
+    .btn-primary {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 10px 14px; border-radius: 12px;
+      background: var(--accent); color: #ffffff;
+      font-size: 13.5px; font-weight: 700;
+      transition: transform 0.14s ease, opacity 0.15s ease;
+    }
+    .btn-primary:active:not(:disabled) { transform: scale(0.96); }
+    .btn-primary:disabled { opacity: 0.45; cursor: default; }
+
+    .btn-secondary {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 9px 13px; border-radius: 12px;
+      background: var(--surface-2); color: var(--text);
+      border: 1px solid var(--border);
+      font-size: 13px; font-weight: 600;
+      transition: transform 0.14s ease;
+    }
+    .btn-secondary:active { transform: scale(0.96); }
+
+    .btn-tint {
+      display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+      padding: 8px 12px; border-radius: 11px;
+      background: var(--accent-soft); color: var(--accent);
+      font-size: 13px; font-weight: 600;
+      transition: transform 0.14s ease;
+    }
+    .btn-tint:active { transform: scale(0.96); }
+
+    .btn-danger {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 10px 14px; border-radius: 12px;
+      background: var(--red-soft); color: var(--red);
+      font-size: 13px; font-weight: 700;
+      transition: transform 0.14s ease;
+    }
+    .btn-danger:active { transform: scale(0.96); }
+
+    .audio-btn {
+      width: 34px; height: 34px; border-radius: 50%;
+      background: var(--accent-soft); color: var(--accent);
+      display: inline-flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+      transition: transform 0.14s ease, background-color 0.15s ease, color 0.15s ease;
+    }
+    .audio-btn.sm { width: 28px; height: 28px; }
+    .audio-btn:hover, .audio-btn.speaking { background: var(--accent); color: #ffffff; }
+    .audio-btn:active { transform: scale(0.92); }
+
+    .speed-chip {
+      height: 28px; padding: 0 8px; border-radius: 999px;
+      background: var(--surface-2); border: 1px solid var(--border);
+      font-size: 11.5px; font-weight: 700; color: var(--muted);
+      display: inline-flex; align-items: center; justify-content: center;
+    }
+    .speed-chip:active { transform: scale(0.94); }
+
+    .badge {
+      display: inline-flex; align-items: center; gap: 4px;
+      padding: 3px 9px; border-radius: 999px;
+      font-size: 11px; font-weight: 700;
+      background: var(--accent-soft); color: var(--accent);
+    }
+    .badge.green { background: var(--green-soft); color: var(--green); }
+    .badge.amber { background: var(--amber-soft); color: var(--amber); }
+    .badge.red   { background: var(--red-soft); color: var(--red); }
+
+    .pill-strip {
+      display: flex; gap: 7px; overflow-x: auto;
+      padding-bottom: 4px; margin-bottom: 12px;
+      scrollbar-width: none;
+    }
+    .pill-strip::-webkit-scrollbar { display: none; }
+    .pill-item {
+      flex-shrink: 0;
+      padding: 7px 13px; border-radius: 999px;
+      background: var(--surface-solid); border: 1px solid var(--border);
+      color: var(--muted); font-size: 12.5px; font-weight: 600;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+    .pill-item.active { background: var(--accent); color: #ffffff; border-color: transparent; }
+
+    .row-between {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 10px; flex-wrap: wrap; margin-bottom: 12px;
+    }
+
+    .ios-switch { position: relative; width: 40px; height: 22px; display: inline-block; flex-shrink: 0; }
+    .ios-switch input { opacity: 0; width: 0; height: 0; }
+    .ios-slider {
+      position: absolute; inset: 0; border-radius: 999px;
+      background: var(--surface-2); border: 1px solid var(--border);
+      transition: background-color 0.2s ease; cursor: pointer;
+    }
+    .ios-slider::before {
+      content: ""; position: absolute; width: 16px; height: 16px; left: 2px; top: 2px;
+      border-radius: 50%; background: #ffffff; box-shadow: 0 2px 4px rgba(0,0,0,0.25);
+      transition: transform 0.2s ease;
+    }
+    .ios-switch input:checked + .ios-slider { background: var(--green); border-color: transparent; }
+    .ios-switch input:checked + .ios-slider::before { transform: translateX(18px); }
+
+    /* =========================================================================
+       7. TAB 1: DECK CAROUSEL, TOOLBAR & iOS-SAFE 3D FLASHCARD
+       ========================================================================= */
+    .deck-carousel {
+      display: flex;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      -webkit-overflow-scrolling: touch;
+      gap: 10px;
+      scrollbar-width: none;
+      padding: 2px 0 6px;
+      margin-bottom: 8px;
+    }
+    .deck-carousel::-webkit-scrollbar { display: none; }
+
+    .deck-pill {
+      flex: 0 0 auto;
+      min-width: 152px;
+      padding: 10px 12px;
+      border-radius: 16px;
+      scroll-snap-align: start;
+      background: var(--surface-solid);
+      border: 1.5px solid var(--border);
+      box-shadow: var(--shadow);
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      text-align: left;
+      transition: transform 0.14s ease, border-color 0.2s ease;
+    }
+    .deck-pill:active { transform: scale(0.96); }
+    .deck-pill.active {
+      border-color: var(--accent);
+      background: linear-gradient(135deg, rgba(10, 132, 255, 0.18), rgba(94, 92, 230, 0.14));
+    }
+
+    .deck-ico {
+      width: 30px; height: 30px; border-radius: 9px;
+      color: #ffffff; display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0; font-size: 14px;
+    }
+    .deck-info { min-width: 0; flex: 1; }
+    .deck-name { font-size: 12.5px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .deck-cnt { font-size: 11px; color: var(--muted); margin-top: 1px; }
+
+    .deck-ring { position: relative; width: 28px; height: 28px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
+    .deck-ring svg { width: 28px; height: 28px; transform: rotate(-90deg); }
+    .deck-ring-tr { fill: none; stroke: var(--surface-2); stroke-width: 3.4; }
+    .deck-ring-fl { fill: none; stroke: var(--accent); stroke-width: 3.4; stroke-linecap: round; transition: stroke-dashoffset 0.3s var(--ease); }
+    .deck-ring.done .deck-ring-fl { stroke: var(--green); }
+    .deck-ring-chk { position: absolute; font-size: 11px; font-weight: 800; color: var(--green); }
+
+    .card-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 11px;
+      border-radius: 15px;
+      background: var(--surface-solid);
+      border: 1px solid var(--border);
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .toolbar-left {
+      display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+      font-size: 12px; font-weight: 600; color: var(--muted);
+    }
+    .toolbar-right { display: flex; align-items: center; gap: 6px; }
+
+    .focus-pill-btn {
+      display: inline-flex; align-items: center; gap: 4px;
+      padding: 6px 10px; border-radius: 10px;
+      background: rgba(94, 92, 230, 0.16); color: var(--indigo);
+      font-size: 12px; font-weight: 700;
+      transition: transform 0.14s ease;
+    }
+    .focus-pill-btn:active { transform: scale(0.95); }
+
+    /* 3D Flashcard (Triple iOS Safari/WKWebView Anti-Mirroring) */
+    .card-stage {
+      position: relative;
+      width: 100%;
+      perspective: 1200px;
+      -webkit-perspective: 1200px;
+      min-height: 286px;
+      touch-action: pan-y;
+      user-select: none;
+      -webkit-user-select: none;
+      cursor: pointer;
+    }
+
+    .card-swipe-wrap {
+      position: relative;
+      width: 100%;
+      min-height: 286px;
+      will-change: transform, opacity;
+      transition: transform 0.32s var(--ease), opacity 0.22s ease;
+    }
+    .card-swipe-wrap.dragging { transition: none; }
+    .card-swipe-wrap.pop-in { animation: cardPopIn 0.22s var(--ease); }
+    @keyframes cardPopIn {
+      from { opacity: 0; transform: scale(0.95) translateY(8px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .swipe-stamp {
+      position: absolute;
+      top: 16px;
+      z-index: 10;
+      padding: 6px 12px;
+      border-radius: 11px;
+      font-size: 13px;
+      font-weight: 800;
+      pointer-events: none;
+      opacity: 0;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+    .swipe-stamp.right {
+      left: 16px;
+      background: rgba(48, 209, 88, 0.22);
+      border: 2px solid var(--green);
+      color: var(--green);
+      transform: rotate(-7deg);
+    }
+    .swipe-stamp.left {
+      right: 16px;
+      background: rgba(255, 159, 10, 0.22);
+      border: 2px solid var(--amber);
+      color: var(--amber);
+      transform: rotate(7deg);
+    }
+
+    .card-tilt {
+      transform-style: preserve-3d;
+      -webkit-transform-style: preserve-3d;
+      transition: transform 0.3s var(--ease);
+    }
+    .card-tilt.tilting { transition: transform 0.06s linear; }
+
+    .card-3d {
+      position: relative;
+      width: 100%;
+      min-height: 286px;
+      transform-style: preserve-3d;
+      -webkit-transform-style: preserve-3d;
+      transition: transform 0.36s cubic-bezier(0.22, 0.68, 0.35, 1.02);
+    }
+    .card-3d.is-flipped { transform: rotateY(180deg); }
+
+    .card-face {
+      position: absolute;
+      inset: 0;
+      background: var(--surface-solid);
+      border: 1.5px solid var(--border);
+      border-radius: 24px;
+      box-shadow: var(--shadow);
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      transition: opacity 0.01s linear 0.18s, visibility 0.01s linear 0.18s;
+    }
+
+    .card-front {
+      transform: rotateY(0deg) translateZ(1px);
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      z-index: 2;
+    }
+
+    .card-back {
+      transform: rotateY(180deg) translateZ(1px);
+      border-color: var(--accent);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .card-3d.is-flipped .card-front {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      z-index: 1;
+    }
+    .card-3d.is-flipped .card-back {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      z-index: 2;
+    }
+
+    .card-glare {
+      display: none;
+      position: absolute;
+      inset: 0;
+      border-radius: 24px;
+      pointer-events: none;
+      z-index: 3;
+      opacity: 0;
+      transition: opacity 0.25s ease;
+      background: radial-gradient(circle 240px at var(--gx, 50%) var(--gy, 50%), var(--glare), transparent 72%);
+    }
+    @media (hover: hover) and (pointer: fine) {
+      .card-glare { display: block; }
+      .card-tilt.tilting .card-glare { opacity: 1; }
+    }
+
+    .card-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; position: relative; z-index: 1; }
+    .card-mid { text-align: center; margin: auto 0; padding: 6px 0; position: relative; z-index: 1; }
+    .card-bot { text-align: center; font-size: 11.5px; color: var(--muted); position: relative; z-index: 1; }
+
+    .card-word { font-weight: 800; letter-spacing: -0.025em; line-height: 1.2; word-break: break-word; }
+    .card-word.lg { font-size: 32px; }
+    .card-word.md { font-size: 25px; }
+    .card-word.sm { font-size: 20px; }
+
+    .card-ipa { font-size: 13px; color: var(--muted); margin-top: 6px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .card-ru { font-size: 21px; font-weight: 700; margin-bottom: 12px; }
+
+    .card-ex {
+      background: var(--surface-2);
+      border-radius: 14px;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      text-align: left;
+    }
+    .card-ex-en { font-size: 13.5px; font-weight: 600; }
+    .card-ex-ru { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+    .card-actions {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .act-repeat { padding: 13px 6px; border-radius: 14px; font-size: 13px; font-weight: 700; background: var(--amber-soft); color: var(--amber); white-space: nowrap; }
+    .act-flip   { padding: 13px 6px; border-radius: 14px; font-size: 13px; font-weight: 600; background: var(--surface-solid); border: 1px solid var(--border); color: var(--text); white-space: nowrap; }
+    .act-known  { padding: 13px 6px; border-radius: 14px; font-size: 13px; font-weight: 700; background: var(--green); color: #ffffff; white-space: nowrap; }
+
+    /* =========================================================================
+       8. TRAINERS: LISTENING, PRACTICE, DAILY, DICTIONARY
+       ========================================================================= */
+    .stage-box {
+      background: var(--surface-2);
+      border-radius: 18px;
+      padding: 20px 14px;
+      text-align: center;
+      margin-bottom: 14px;
+    }
+
+    .wave { display: flex; align-items: center; justify-content: center; gap: 5px; height: 36px; margin-bottom: 14px; }
+    .wave span { width: 4px; height: 9px; border-radius: 999px; background: var(--accent); opacity: 0.35; }
+    .wave.playing span { opacity: 1; animation: wavePulse 0.65s ease-in-out infinite; }
+    .wave.playing span:nth-child(2n) { animation-delay: 0.12s; }
+    .wave.playing span:nth-child(3n) { animation-delay: 0.24s; }
+    .wave.playing span:nth-child(4n) { animation-delay: 0.36s; }
+    @keyframes wavePulse { 0%, 100% { height: 9px; } 50% { height: 32px; } }
+
+    .play-big {
+      width: 62px; height: 62px; border-radius: 50%; margin-bottom: 12px;
+      background: linear-gradient(135deg, var(--accent), var(--indigo));
+      color: #ffffff; display: inline-flex; align-items: center; justify-content: center;
+      box-shadow: 0 8px 20px rgba(10, 132, 255, 0.35);
+      transition: transform 0.14s ease;
+    }
+    .play-big:active { transform: scale(0.93); }
+
+    .opts-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 9px; }
+    @media (min-width: 600px) { .opts-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+    .opt-btn {
+      width: 100%; text-align: left; padding: 13px 15px; border-radius: 14px;
+      background: var(--surface-2); border: 1.5px solid transparent;
+      font-size: 14px; font-weight: 600; color: var(--text);
+      transition: transform 0.12s ease, border-color 0.15s ease;
+    }
+    .opt-btn:hover:not(:disabled) { border-color: var(--accent); }
+    .opt-btn:active:not(:disabled) { transform: scale(0.98); }
+    .opt-btn.correct { background: var(--green-soft); border-color: var(--green); color: var(--green); }
+    .opt-btn.wrong   { background: var(--red-soft); border-color: var(--red); color: var(--red); }
+    .opt-btn.muted   { opacity: 0.45; }
+
+    .feedback-box {
+      margin-top: 14px; padding: 13px 14px; border-radius: 15px;
+      background: var(--surface-2); display: flex; align-items: center; justify-content: space-between;
+      gap: 12px; flex-wrap: wrap;
+    }
+
+    .comment-box { background: var(--surface-2); border-radius: 16px; padding: 15px; margin-bottom: 14px; }
+    .comment-meta { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+    .avatar-dot { width: 32px; height: 32px; border-radius: 50%; color: #ffffff; font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .comment-body { font-size: 16px; font-weight: 600; line-height: 1.5; margin-bottom: 10px; }
+    .blank-slot { display: inline-block; min-width: 58px; padding: 1px 8px; border-radius: 8px; background: var(--accent-soft); color: var(--accent); border-bottom: 2px solid var(--accent); text-align: center; }
+    .blank-slot.ok { background: var(--green-soft); color: var(--green); border-bottom-color: var(--green); }
+    .blank-slot.bad { background: var(--red-soft); color: var(--red); border-bottom-color: var(--red); }
+
+    .tray {
+      min-height: 62px; padding: 10px; border-radius: 15px;
+      border: 2px dashed var(--border); background: var(--surface-2);
+      display: flex; flex-wrap: wrap; align-items: center; gap: 7px; margin-bottom: 14px;
+    }
+    .tray.ok  { border-style: solid; border-color: var(--green); background: var(--green-soft); }
+    .tray.bad { border-style: solid; border-color: var(--red); background: var(--red-soft); }
+
+    .chip {
+      padding: 8px 13px; border-radius: 11px;
+      background: var(--surface-2); border: 1px solid var(--border);
+      font-size: 14px; font-weight: 600; color: var(--text);
+      transition: transform 0.12s ease, opacity 0.15s ease;
+    }
+    .chip:active { transform: scale(0.95); }
+    .chip.placed { background: var(--surface-solid); border-color: var(--accent); }
+    .chip.used   { opacity: 0.25; pointer-events: none; }
+    .chip-bank   { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 14px; }
+
+    .daily-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
+    @media (min-width: 600px) { .daily-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+    .daily-card {
+      background: var(--surface-solid); border: 1px solid var(--border);
+      border-radius: 18px; padding: 14px; box-shadow: var(--shadow);
+      display: flex; flex-direction: column; justify-content: space-between; gap: 8px;
+    }
+
+    .ios-list { background: var(--surface-solid); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; margin-bottom: 14px; }
+    .ios-row { padding: 12px 14px; display: flex; align-items: center; justify-content: space-between; gap: 10px; border-bottom: 1px solid var(--border); font-size: 13.5px; }
+    .ios-row:last-child { border-bottom: none; }
+    .sec-lbl { font-size: 11.5px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; margin: 12px 0 6px 4px; }
+
+    /* =========================================================================
+       9. MODALS (z-index: 100), TOAST, MILESTONE, ERROR PILL & CONFETTI
+       ========================================================================= */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(5, 8, 18, 0.68);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+    }
+    .modal-overlay.open { display: flex; }
+
+    .modal-box {
+      width: 100%;
+      max-width: 440px;
+      max-height: 88vh;
+      overflow-y: auto;
+      background: var(--surface-solid);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .modal-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; }
+    .form-lbl { display: block; font-size: 12px; font-weight: 600; color: var(--muted); margin-bottom: 5px; }
+    .form-inp {
+      width: 100%; padding: 10px 12px; border-radius: 12px; margin-bottom: 11px;
+      border: 1px solid var(--border); background: var(--surface-2); color: var(--text);
+      font-size: 14px; outline: none;
+    }
+    .form-inp:focus { border-color: var(--accent); }
+
+    .avatar-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; margin-bottom: 12px; }
+    .avatar-btn {
+      height: 38px; border-radius: 11px; background: var(--surface-2);
+      border: 1.5px solid transparent; font-size: 19px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .avatar-btn.active { border-color: var(--accent); background: var(--accent-soft); }
+
+    .diag-list { background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; margin-top: 10px; }
+    .diag-row { padding: 9px 11px; border-bottom: 1px solid var(--border); display: flex; gap: 8px; font-size: 12px; align-items: flex-start; }
+    .diag-row:last-child { border-bottom: none; }
+
+    #milestone-banner {
+      position: fixed;
+      top: calc(64px + var(--safe-top));
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 120;
+      display: none;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 16px;
+      border-radius: 20px;
+      background: var(--surface-solid);
+      border: 1.5px solid var(--amber);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+      max-width: calc(100vw - 24px);
+      pointer-events: none;
+    }
+    #milestone-banner.show { display: flex; }
+
+    #toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(96px + var(--safe-bottom));
+      transform: translateX(-50%);
+      z-index: 120;
+      display: none;
+      padding: 9px 16px;
+      border-radius: 999px;
+      background: var(--text);
+      color: var(--bg);
+      font-size: 13px;
+      font-weight: 600;
+      max-width: calc(100vw - 24px);
+      text-align: center;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.3);
+      pointer-events: none;
+    }
+    #toast.show { display: block; }
+
+    #error-pill {
+      position: fixed;
+      right: 12px;
+      bottom: calc(96px + var(--safe-bottom));
+      z-index: 110;
+      display: none;
+      padding: 7px 12px;
+      border-radius: 999px;
+      background: var(--red);
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 700;
+      box-shadow: 0 6px 18px rgba(255, 69, 58, 0.4);
+    }
+    #error-pill.show { display: inline-flex; align-items: center; gap: 5px; }
+
+    .confetti-piece {
+      position: fixed;
+      top: -12px;
+      width: 8px;
+      height: 12px;
+      border-radius: 2px;
+      z-index: 115;
+      pointer-events: none;
+      animation: confettiFall 1.3s ease-in forwards;
+    }
+    @keyframes confettiFall {
+      to { transform: translateY(105vh) rotate(540deg); opacity: 0; }
+    }
+  </style>
+</head>
+<body data-tab="cards">
+
+  <!-- Ambient Glow (z-index: 0, pointer-events: none) -->
+  <div id="ambient-glow" aria-hidden="true">
+    <div class="glow-orb orb-1"></div>
+    <div class="glow-orb orb-2"></div>
+    <div class="glow-orb orb-3"></div>
+  </div>
+
+  <!-- Focus Mode Top Bar (display: none when inactive, z-index: 50 when active) -->
+  <div class="focus-bar" id="focusBar">
+    <div class="focus-prog-track"><div class="focus-prog-fill" id="focusProgFill" style="width:0%"></div></div>
+    <div class="focus-bar-row">
+      <div><strong id="focusDeckName" style="color:var(--text);">Слова из интернета</strong> · <span id="focusCounter" class="tabular">1 / 12</span></div>
+      <button type="button" class="focus-pill-btn" data-action="toggle-focus">✕ Выйти</button>
+    </div>
+  </div>
+
+  <div class="app-shell">
+    <!-- Top Glass Header (z-index: 20) -->
+    <header class="top-header">
+      <div class="top-header-inner" id="topHeaderInner">
+        <div class="brand-logo" id="hdrBrand">
+          <svg class="brand-svg" viewBox="0 0 36 36" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <defs>
+              <clipPath id="eh-us"><polygon points="0,0 36,0 0,36" /></clipPath>
+              <clipPath id="eh-uk"><polygon points="36,0 36,36 0,36" /></clipPath>
+            </defs>
+            <g clip-path="url(#eh-us)">
+              <rect width="36" height="36" fill="#ffffff" />
+              <rect y="0" width="36" height="3.2" fill="#d92d20" />
+              <rect y="6.4" width="36" height="3.2" fill="#d92d20" />
+              <rect y="12.8" width="36" height="3.2" fill="#d92d20" />
+              <rect y="19.2" width="36" height="3.2" fill="#d92d20" />
+              <rect y="25.6" width="36" height="3.2" fill="#d92d20" />
+              <rect y="32" width="36" height="4" fill="#d92d20" />
+              <rect width="18" height="19.2" fill="#1d3557" />
+              <circle cx="4" cy="4.2" r="1.05" fill="#ffffff" />
+              <circle cx="9" cy="4.2" r="1.05" fill="#ffffff" />
+              <circle cx="14" cy="4.2" r="1.05" fill="#ffffff" />
+              <circle cx="6.5" cy="8.2" r="1.05" fill="#ffffff" />
+              <circle cx="11.5" cy="8.2" r="1.05" fill="#ffffff" />
+              <circle cx="4" cy="12.2" r="1.05" fill="#ffffff" />
+              <circle cx="9" cy="12.2" r="1.05" fill="#ffffff" />
+              <circle cx="14" cy="12.2" r="1.05" fill="#ffffff" />
+              <circle cx="6.5" cy="16" r="1.05" fill="#ffffff" />
+            </g>
+            <g clip-path="url(#eh-uk)">
+              <rect width="36" height="36" fill="#012169" />
+              <path d="M0,0 L36,36 M36,0 L0,36" stroke="#ffffff" stroke-width="6.5" />
+              <path d="M0,0 L36,36 M36,0 L0,36" stroke="#c8102e" stroke-width="2.6" />
+              <path d="M18,0 V36 M0,18 H36" stroke="#ffffff" stroke-width="8.5" />
+              <path d="M18,0 V36 M0,18 H36" stroke="#c8102e" stroke-width="4.6" />
+            </g>
+            <line x1="0" y1="36" x2="36" y2="0" stroke="#ffffff" stroke-width="1.5" />
+            <rect x="0.5" y="0.5" width="35" height="35" rx="9" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="1" />
+          </svg>
+          <span class="brand-text">EH</span>
+        </div>
+
+        <div class="header-actions" id="hdrActions">
+          <span id="hdrComboPill" class="combo-pill tabular hidden">🔥 2</span>
+
+          <button type="button" class="progress-pill" id="hdrProgBtn" data-action="show-progress-toast" title="Прогресс дня">
+            <svg class="ring-mini" viewBox="0 0 36 36">
+              <circle class="ring-track" cx="18" cy="18" r="14" />
+              <circle class="ring-fill" id="hdrRing" cx="18" cy="18" r="14" stroke-dasharray="87.96" stroke-dashoffset="87.96" />
+            </svg>
+            <span id="hdrProgTxt" class="tabular">0/15</span>
+            <span id="hdrStreakTxt" class="tabular">🔥 0</span>
+          </button>
+
+          <button type="button" class="icon-btn" id="hdrSearchBtn" data-action="open-search" aria-label="Поиск">
+            <svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7.5"/><line x1="20" y1="20" x2="16.4" y2="16.4"/></svg>
+          </button>
+
+          <button type="button" class="icon-btn" id="hdrSettingsBtn" data-action="open-settings" aria-label="Настройки">
+            <svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          </button>
+
+          <button type="button" class="icon-btn accent" id="hdrAddBtn" data-action="open-add" aria-label="Добавить слово">
+            <svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Scroll Content -->
+    <main class="app-main">
+      <!-- TAB 1: CARDS -->
+      <section id="panel-cards" class="tab-panel active">
+        <div class="deck-carousel" id="deckCarousel"></div>
+        <div class="card-toolbar">
+          <div class="toolbar-left">
+            <span id="deckSummary" class="tabular" style="color:var(--text);font-weight:700;">0/12</span>
+            <label style="display:inline-flex;align-items:center;gap:6px;cursor:pointer;">
+              <span>Скрыть выученные</span>
+              <span class="ios-switch"><input type="checkbox" id="hideLearnedChk" /><span class="ios-slider"></span></span>
+            </label>
+          </div>
+          <div class="toolbar-right">
+            <button type="button" class="btn-secondary" style="padding:6px 9px;font-size:12px;" data-action="cards-shuffle">Перемешать</button>
+            <button type="button" class="focus-pill-btn" data-action="toggle-focus">🌙 Фокус</button>
+          </div>
+        </div>
+        <div id="cardStage"></div>
+        <div class="card-actions" id="cardActions">
+          <button type="button" class="act-repeat" data-action="card-repeat">← Повторить</button>
+          <button type="button" class="act-flip" data-action="card-flip">Перевернуть</button>
+          <button type="button" class="act-known" data-action="card-known">Знаю ✓ →</button>
+        </div>
+      </section>
+
+      <!-- TAB 2: LISTENING -->
+      <section id="panel-listening" class="tab-panel">
+        <div class="surface" id="listeningStage"></div>
+      </section>
+
+      <!-- TAB 3: PRACTICE -->
+      <section id="panel-practice" class="tab-panel">
+        <div class="seg-control" id="practiceSeg" data-pos="0">
+          <div class="seg-slider"></div>
+          <button type="button" class="seg-btn active" data-action="practice-sub" data-val="comments">Комментарии</button>
+          <button type="button" class="seg-btn" data-action="practice-sub" data-val="builder">Конструктор</button>
+        </div>
+        <div class="surface" id="practiceStage"></div>
+      </section>
+
+      <!-- TAB 4: DAILY WORDS -->
+      <section id="panel-daily" class="tab-panel">
+        <div id="dailyStage"></div>
+      </section>
+
+      <!-- TAB 5: DICTIONARY -->
+      <section id="panel-dictionary" class="tab-panel">
+        <div class="seg-control" id="dictSeg" data-pos="0">
+          <div class="seg-slider"></div>
+          <button type="button" class="seg-btn active" data-action="dict-sub" data-val="all">Все слова</button>
+          <button type="button" class="seg-btn" data-action="dict-sub" data-val="cheat">Шпаргалка</button>
+        </div>
+        <div id="dictionaryStage"></div>
+      </section>
+    </main>
+
+    <!-- Floating Glass Pill Bottom Tab Bar (z-index: 30) -->
+    <nav class="floating-tabbar" id="floatingTabbar" aria-label="Навигация">
+      <div class="tabbar-grid">
+        <button type="button" class="tab-btn active" data-action="switch-tab" data-tab="cards">
+          <svg class="ic" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="14" rx="3"/><path d="M7 20h10"/></svg>
+          <span class="tab-lbl">Карточки</span>
+        </button>
+        <button type="button" class="tab-btn" data-action="switch-tab" data-tab="listening">
+          <svg class="ic" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>
+          <span class="tab-lbl">На слух</span>
+        </button>
+        <button type="button" class="tab-btn" data-action="switch-tab" data-tab="practice">
+          <svg class="ic" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+          <span class="tab-lbl">Практика</span>
+        </button>
+        <button type="button" class="tab-btn" data-action="switch-tab" data-tab="daily">
+          <svg class="ic" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <span class="tab-lbl">Слова дня</span>
+        </button>
+        <button type="button" class="tab-btn" data-action="switch-tab" data-tab="dictionary">
+          <svg class="ic" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+          <span class="tab-lbl">Словарь</span>
+        </button>
+      </div>
+    </nav>
+  </div>
+
+  <!-- MODAL: SETTINGS (z-index: 100) -->
+  <div class="modal-overlay" id="modal-settings">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 style="margin:0;font-size:17px;font-weight:800;">Настройки и профиль</h3>
+        <button type="button" class="icon-btn" style="width:30px;height:30px;" data-action="close-modal" data-val="modal-settings" aria-label="Закрыть">✕</button>
+      </div>
+      <div id="settingsBody"></div>
+      <div style="margin-top:14px;">
+        <button type="button" class="btn-secondary" style="width:100%;" data-action="close-modal" data-val="modal-settings">Закрыть</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: SPOTLIGHT SEARCH (z-index: 100) -->
+  <div class="modal-overlay" id="modal-search">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 style="margin:0;font-size:17px;font-weight:800;">Поиск по словам</h3>
+        <button type="button" class="icon-btn" style="width:30px;height:30px;" data-action="close-modal" data-val="modal-search" aria-label="Закрыть">✕</button>
+      </div>
+      <input type="text" id="searchInput" class="form-inp" placeholder="Английское слово или перевод..." autocomplete="off" />
+      <div id="searchResults" style="max-height:52vh;overflow-y:auto;"></div>
+      <div style="margin-top:12px;">
+        <button type="button" class="btn-secondary" style="width:100%;" data-action="close-modal" data-val="modal-search">Отмена</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: ADD WORD (z-index: 100) -->
+  <div class="modal-overlay" id="modal-add">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 style="margin:0;font-size:17px;font-weight:800;">Добавить слово</h3>
+        <button type="button" class="icon-btn" style="width:30px;height:30px;" data-action="close-modal" data-val="modal-add" aria-label="Закрыть">✕</button>
+      </div>
+      <form id="addWordForm">
+        <label class="form-lbl" for="inEn">Английское слово или фраза *</label>
+        <input id="inEn" class="form-inp" required placeholder="Например: No worries" />
+        <label class="form-lbl" for="inRu">Перевод *</label>
+        <input id="inRu" class="form-inp" required placeholder="Например: Без проблем" />
+        <label class="form-lbl" for="inIpa">Транскрипция (необязательно)</label>
+        <input id="inIpa" class="form-inp" placeholder="/nəʊ ˈwʌr.iz/" />
+        <label class="form-lbl" for="inExEn">Пример на английском (необязательно)</label>
+        <input id="inExEn" class="form-inp" placeholder="No worries, I'm not busy." />
+        <div style="display:grid;grid-template-columns:1fr 1.3fr;gap:8px;margin-top:6px;">
+          <button type="button" class="btn-secondary" data-action="close-modal" data-val="modal-add">Отмена</button>
+          <button type="submit" class="btn-primary">Добавить</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Non-blocking Milestone Banner, Toast & Error Pill -->
+  <div id="milestone-banner"></div>
+  <div id="toast"></div>
+  <button type="button" id="error-pill" data-action="open-settings">⚠️ Диагностика</button>
+
+  <script>
+    (() => {
+      "use strict";
+
+      /* =======================================================================
+         1. ERROR GUARD & SAFE EXECUTION
+         ======================================================================= */
+      const ErrorGuard = {
+        errors: [],
+        record(label, err) {
+          const msg = err && err.message ? err.message : String(err || "Unknown error");
+          this.errors.push({ time: new Date().toLocaleTimeString(), label, msg });
+          if (this.errors.length > 30) this.errors.shift();
+          const pill = document.getElementById("error-pill");
+          if (pill) pill.classList.add("show");
+        },
+      };
+
+      function safeRun(label, fn, fallback) {
+        try { return fn(); }
+        catch (err) {
+          ErrorGuard.record(label, err);
+          if (typeof fallback === "function") { try { return fallback(err); } catch (e) {} }
+          return undefined;
+        }
+      }
+
+      window.onerror = (msg, src, line) => {
+        ErrorGuard.record("window.onerror", msg + (line ? " (line " + line + ")" : ""));
+        return false;
+      };
+      window.addEventListener("unhandledrejection", (ev) => {
+        ErrorGuard.record("unhandledrejection", ev.reason);
+      });
+
+      /* =======================================================================
+         2. iOS PWA DYNAMIC APPLE-TOUCH-ICON (180x180 PNG VIA OFFSCREEN CANVAS)
+         ======================================================================= */
+      function generateAppleTouchIcon() {
+        safeRun("generateAppleTouchIcon", () => {
+          const c = document.createElement("canvas");
+          c.width = 180; c.height = 180;
+          const ctx = c.getContext("2d");
+          if (!ctx) return;
+
+          // US Flag (Top-left triangle)
+          ctx.save();
+          ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(180, 0); ctx.lineTo(0, 180); ctx.closePath(); ctx.clip();
+          ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, 180, 180);
+          ctx.fillStyle = "#d92d20";
+          for (let y = 0; y < 180; y += 32) ctx.fillRect(0, y, 180, 16);
+          ctx.fillStyle = "#1d3557"; ctx.fillRect(0, 0, 90, 96);
+          ctx.fillStyle = "#ffffff";
+          [[20,21],[45,21],[70,21],[32.5,41],[57.5,41],[20,61],[45,61],[70,61],[32.5,80]].forEach(([x, y]) => {
+            ctx.beginPath(); ctx.arc(x, y, 5, 0, Math.PI * 2); ctx.fill();
+          });
+          ctx.restore();
+
+          // UK Union Jack (Bottom-right triangle)
+          ctx.save();
+          ctx.beginPath(); ctx.moveTo(180, 0); ctx.lineTo(180, 180); ctx.lineTo(0, 180); ctx.closePath(); ctx.clip();
+          ctx.fillStyle = "#012169"; ctx.fillRect(0, 0, 180, 180);
+          ctx.strokeStyle = "#ffffff"; ctx.lineWidth = 32;
+          ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(180, 180); ctx.moveTo(180, 0); ctx.lineTo(0, 180); ctx.stroke();
+          ctx.strokeStyle = "#c8102e"; ctx.lineWidth = 13;
+          ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(180, 180); ctx.moveTo(180, 0); ctx.lineTo(0, 180); ctx.stroke();
+          ctx.strokeStyle = "#ffffff"; ctx.lineWidth = 42;
+          ctx.beginPath(); ctx.moveTo(90, 0); ctx.lineTo(90, 180); ctx.moveTo(0, 90); ctx.lineTo(180, 90); ctx.stroke();
+          ctx.strokeStyle = "#c8102e"; ctx.lineWidth = 23;
+          ctx.beginPath(); ctx.moveTo(90, 0); ctx.lineTo(90, 180); ctx.moveTo(0, 90); ctx.lineTo(180, 90); ctx.stroke();
+          ctx.restore();
+
+          // Crisp white diagonal divider
+          ctx.strokeStyle = "#ffffff"; ctx.lineWidth = 8;
+          ctx.beginPath(); ctx.moveTo(0, 180); ctx.lineTo(180, 0); ctx.stroke();
+
+          const link = document.createElement("link");
+          link.rel = "apple-touch-icon";
+          link.sizes = "180x180";
+          link.href = c.toDataURL("image/png");
+          document.head.appendChild(link);
+        });
+      }
+
+      /* =======================================================================
+         3. TELEGRAM MINI APP BRIDGE & NATIVE HAPTIC ENGINE
+         ======================================================================= */
+      const TelegramBridge = (() => {
+        let tg = null;
+        let active = false;
+        let verticalSwipesLocked = false;
+        let backHandlerBound = false;
+
+        function isVersionAtLeast(v) {
+          try { return Boolean(tg && typeof tg.isVersionAtLeast === "function" && tg.isVersionAtLeast(v)); }
+          catch (e) { return false; }
+        }
+
+        function init() {
+          safeRun("TelegramBridge.init", () => {
+            tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
+            if (!tg) return;
+            active = Boolean((tg.initData && tg.initData.length > 0) || (tg.platform && tg.platform !== "unknown"));
+            if (!active) return;
+
+            if (typeof tg.ready === "function") tg.ready();
+            if (typeof tg.expand === "function") tg.expand();
+            if (typeof tg.disableVerticalSwipes === "function") {
+              tg.disableVerticalSwipes();
+              verticalSwipesLocked = true;
+            }
+            if (tg.BackButton && typeof tg.BackButton.onClick === "function" && !backHandlerBound) {
+              backHandlerBound = true;
+              tg.BackButton.onClick(() => {
+                safeRun("tg.BackButton", () => {
+                  if (isModalOpen()) { closeAllModals(); SoundEngine.pop(); syncBackButton(); }
+                  else if (state.focus) { toggleFocus(false); }
+                });
+              });
+            }
+            syncTheme(state.theme);
+          });
+        }
+
+        function syncTheme(theme) {
+          const hex = theme === "light" ? "#f2f4f8" : "#090c14";
+          const meta = document.getElementById("metaThemeColor");
+          if (meta) meta.setAttribute("content", hex);
+          if (!active || !tg) return;
+          safeRun("TelegramBridge.syncTheme", () => {
+            if (typeof tg.setHeaderColor === "function") tg.setHeaderColor(hex);
+            if (typeof tg.setBackgroundColor === "function") tg.setBackgroundColor(hex);
+          });
+        }
+
+        function syncBackButton() {
+          if (!active || !tg || !tg.BackButton) return;
+          safeRun("TelegramBridge.syncBackButton", () => {
+            const shouldShow = isModalOpen() || state.focus;
+            if (shouldShow && typeof tg.BackButton.show === "function") tg.BackButton.show();
+            else if (!shouldShow && typeof tg.BackButton.hide === "function") tg.BackButton.hide();
+          });
+        }
+
+        function getUser() {
+          if (!active || !tg || !tg.initDataUnsafe || !tg.initDataUnsafe.user) return null;
+          return tg.initDataUnsafe.user;
+        }
+
+        function hasCloudStorage() {
+          return Boolean(active && tg && tg.CloudStorage && isVersionAtLeast("6.9"));
+        }
+
+        function hasHaptics() {
+          return Boolean(active && tg && tg.HapticFeedback);
+        }
+
+        return {
+          init,
+          syncTheme,
+          syncBackButton,
+          getUser,
+          hasCloudStorage,
+          hasHaptics,
+          isActive: () => active,
+          getWebApp: () => tg,
+          isVerticalSwipesLocked: () => verticalSwipesLocked,
+          platform: () => (tg && tg.platform) || "browser",
+          version: () => (tg && tg.version) || "—",
+        };
+      })();
+
+      const HapticEngine = {
+        selection() {
+          if (!state.haptics || !TelegramBridge.hasHaptics()) return;
+          safeRun("Haptic.selection", () => TelegramBridge.getWebApp().HapticFeedback.selectionChanged());
+        },
+        impact(style = "light") {
+          if (!state.haptics || !TelegramBridge.hasHaptics()) return;
+          safeRun("Haptic.impact", () => TelegramBridge.getWebApp().HapticFeedback.impactOccurred(style));
+        },
+        notify(type = "success") {
+          if (!state.haptics || !TelegramBridge.hasHaptics()) return;
+          safeRun("Haptic.notify", () => TelegramBridge.getWebApp().HapticFeedback.notificationOccurred(type));
+        },
+      };
+
+      /* =======================================================================
+         4. SAFE STORAGE + TELEGRAM CLOUD STORAGE SYNC (2-KEY SPLIT < 4096B)
+         ======================================================================= */
+      const SafeStorage = (() => {
+        const mem = {};
+        return {
+          get(k) {
+            try { return window.localStorage.getItem(k); }
+            catch (e) { return Object.prototype.hasOwnProperty.call(mem, k) ? mem[k] : null; }
+          },
+          set(k, v) {
+            mem[k] = v;
+            try { window.localStorage.setItem(k, v); } catch (e) {}
+          },
+          healthy() {
+            const p = "__eh_probe__";
+            try {
+              window.localStorage.setItem(p, "1");
+              const ok = window.localStorage.getItem(p) === "1";
+              window.localStorage.removeItem(p);
+              return ok;
+            } catch (e) { return false; }
+          },
+        };
+      })();
+
+      const CloudSync = (() => {
+        const CORE_KEY = "eh_core_v1";
+        const CUSTOM_KEY = "eh_custom_v1";
+        let saveTimer = null;
+        let status = "Локальное хранилище (браузер)";
+
+        function getStatus() {
+          if (!TelegramBridge.hasCloudStorage()) return "Локальное хранилище (браузер)";
+          return status;
+        }
+
+        function hydrate(onDone) {
+          if (!TelegramBridge.hasCloudStorage()) {
+            status = "Локальное хранилище (браузер)";
+            if (onDone) onDone(false);
+            return;
+          }
+          status = "Telegram Cloud · Синхронизация...";
+          safeRun("CloudSync.hydrate", () => {
+            TelegramBridge.getWebApp().CloudStorage.getItems([CORE_KEY, CUSTOM_KEY], (err, items) => {
+              if (err || !items) {
+                status = "Telegram Cloud · Локальный режим";
+                if (onDone) onDone(false);
+                return;
+              }
+              let cloudCore = null, cloudCustom = null;
+              try { if (items[CORE_KEY]) cloudCore = JSON.parse(items[CORE_KEY]); } catch (e) {}
+              try { if (items[CUSTOM_KEY]) cloudCustom = JSON.parse(items[CUSTOM_KEY]); } catch (e) {}
+
+              const cloudTs = Number(cloudCore && cloudCore.updatedAt) || 0;
+              if (cloudCore && cloudTs > state.updatedAt) {
+                applySavedPayload(cloudCore, Array.isArray(cloudCustom) ? cloudCustom : null);
+                status = "Telegram Cloud · Синхронизировано";
+                if (onDone) onDone(true);
+              } else {
+                status = "Telegram Cloud · Синхронизировано";
+                if (state.updatedAt > cloudTs) scheduleSave();
+                if (onDone) onDone(false);
+              }
+            });
+          });
+        }
+
+        function scheduleSave() {
+          if (!TelegramBridge.hasCloudStorage()) return;
+          clearTimeout(saveTimer);
+          saveTimer = setTimeout(() => {
+            safeRun("CloudSync.save", () => {
+              const cs = TelegramBridge.getWebApp().CloudStorage;
+              const coreStr = JSON.stringify(buildCorePayload());
+              const customStr = JSON.stringify(state.cards.filter((c) => c.custom).slice(0, 35));
+              if (coreStr.length < 4000) {
+                cs.setItem(CORE_KEY, coreStr, (err) => {
+                  status = err ? "Telegram Cloud · Ошибка записи" : "Telegram Cloud · Синхронизировано";
+                });
+              }
+              if (customStr.length < 4000) {
+                cs.setItem(CUSTOM_KEY, customStr, () => {});
+              }
+            });
+          }, 500);
+        }
+
+        return { hydrate, scheduleSave, getStatus };
+      })();
+
+      /* =======================================================================
+         5. ULTRA-SOFT TACTILE SOUND ENGINE (WEB AUDIO API)
+         ======================================================================= */
+      const SoundEngine = (() => {
+        let ctx = null, noiseBuf = null;
+        function getCtx() {
+          if (!state.sfx) return null;
+          try {
+            const AC = window.AudioContext || window.webkitAudioContext;
+            if (!AC) return null;
+            if (!ctx) ctx = new AC();
+            if (ctx.state === "suspended") ctx.resume().catch(() => {});
+            return ctx;
+          } catch (e) { return null; }
+        }
+        function tone(f1, f2, dur, vol, lpfFreq = 850, delay = 0) {
+          safeRun("SoundEngine.tone", () => {
+            const c = getCtx(); if (!c) return;
+            const t = c.currentTime + delay;
+            const o = c.createOscillator(), lpf = c.createBiquadFilter(), g = c.createGain();
+            o.type = "sine";
+            o.frequency.setValueAtTime(f1, t);
+            if (f2 !== f1) o.frequency.exponentialRampToValueAtTime(f2, t + dur);
+            lpf.type = "lowpass"; lpf.frequency.setValueAtTime(lpfFreq, t);
+            g.gain.setValueAtTime(0.0001, t);
+            g.gain.linearRampToValueAtTime(vol, t + 0.006);
+            g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+            o.connect(lpf); lpf.connect(g); g.connect(c.destination);
+            o.start(t); o.stop(t + dur + 0.02);
+          });
+        }
+        return {
+          supported: () => Boolean(window.AudioContext || window.webkitAudioContext),
+          tap()       { tone(340, 230, 0.045, 0.042, 850, 0); },
+          pop()       { tone(260, 360, 0.045, 0.036, 860, 0); },
+          retry()     { tone(210, 165, 0.095, 0.038, 650, 0); },
+          success()   { tone(523.25, 523.25, 0.12, 0.038, 1250, 0); tone(659.25, 659.25, 0.15, 0.038, 1350, 0.06); },
+          milestone() { tone(523.25, 523.25, 0.14, 0.042, 1350, 0); tone(659.25, 659.25, 0.14, 0.042, 1450, 0.07); tone(783.99, 783.99, 0.22, 0.042, 1550, 0.14); },
+          flip() {
+            safeRun("SoundEngine.flip", () => {
+              const c = getCtx(); if (!c) return;
+              if (!noiseBuf) {
+                const len = Math.floor(c.sampleRate * 0.058);
+                noiseBuf = c.createBuffer(1, len, c.sampleRate);
+                const d = noiseBuf.getChannelData(0);
+                for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / len);
+              }
+              const t = c.currentTime, src = c.createBufferSource(), f = c.createBiquadFilter(), g = c.createGain();
+              src.buffer = noiseBuf; f.type = "bandpass"; f.frequency.setValueAtTime(740, t);
+              g.gain.setValueAtTime(0.0005, t); g.gain.linearRampToValueAtTime(0.026, t + 0.01); g.gain.exponentialRampToValueAtTime(0.0005, t + 0.055);
+              src.connect(f); f.connect(g); g.connect(c.destination);
+              src.start(t); src.stop(t + 0.06);
+            });
+          },
+        };
+      })();
+
+      /* =======================================================================
+         6. ROBUST SPEECH MANAGER (CHROME GC FIX + 30ms CANCEL DELAY + FALLBACK)
+         ======================================================================= */
+      const SpeechManager = (() => {
+        let voices = [], speakTimer = null, safetyTimer = null, activeBtn = null;
+        function loadVoices() {
+          try { if ("speechSynthesis" in window) voices = window.speechSynthesis.getVoices() || []; }
+          catch (e) { voices = []; }
+        }
+        try {
+          if ("speechSynthesis" in window) { loadVoices(); window.speechSynthesis.onvoiceschanged = loadVoices; }
+        } catch (e) {}
+
+        function enVoices() {
+          if (!voices.length) loadVoices();
+          return voices.filter((v) => v.lang && v.lang.toLowerCase().startsWith("en"));
+        }
+        function pickVoice() {
+          const list = enVoices();
+          return list.find((v) => v.lang.toLowerCase() === "en-us" && /samantha|alex|google us|natural/i.test(v.name)) ||
+                 list.find((v) => v.lang.toLowerCase() === "en-us") ||
+                 list.find((v) => v.lang.toLowerCase() === "en-gb") || list[0] || null;
+        }
+        function stopVisuals() {
+          clearTimeout(safetyTimer);
+          if (activeBtn) { activeBtn.classList.remove("speaking"); activeBtn = null; }
+          const w = document.getElementById("listenWave");
+          if (w) w.classList.remove("playing");
+        }
+        function fallback(isListen) {
+          stopVisuals();
+          showToast("Озвучка недоступна — слово показано текстом");
+          if (isListen && !state.lHint) { state.lHint = true; renderTab("listening"); }
+        }
+        function speak(text, opts = {}) {
+          safeRun("SpeechManager.speak", () => {
+            const clean = String(text || "").replace(/\([^)]*[а-яА-ЯёЁ][^)]*\)/g, "").trim();
+            if (!clean) return;
+            const rate = opts.rate || state.speechRate || 1.0;
+            const isListen = Boolean(opts.isListen);
+            clearTimeout(speakTimer); stopVisuals();
+            if (opts.btn) { activeBtn = opts.btn; activeBtn.classList.add("speaking"); }
+            if (isListen) {
+              const w = document.getElementById("listenWave");
+              if (w) w.classList.add("playing");
+            }
+            if (!("speechSynthesis" in window) || typeof SpeechSynthesisUtterance === "undefined") {
+              fallback(isListen); return;
+            }
+            safetyTimer = setTimeout(stopVisuals, Math.max(1400, Math.min(6000, (clean.length * 85) / rate)));
+            window.speechSynthesis.cancel();
+            speakTimer = setTimeout(() => {
+              try {
+                if (window.speechSynthesis.paused) window.speechSynthesis.resume();
+                const u = new SpeechSynthesisUtterance(clean);
+                window.__ehActiveUtterance = u; // Prevent Chrome GC bug
+                u.lang = "en-US"; u.rate = rate;
+                const v = pickVoice(); if (v) u.voice = v;
+                u.onend = stopVisuals;
+                u.onerror = (ev) => {
+                  if (ev && ev.error !== "interrupted" && ev.error !== "canceled") fallback(isListen);
+                  else stopVisuals();
+                };
+                window.speechSynthesis.speak(u);
+              } catch (e) { fallback(isListen); }
+            }, 30);
+          });
+        }
+        return { speak, enVoices, supported: () => "speechSynthesis" in window };
+      })();
+
+      /* =======================================================================
+         7. DATASETS (32 CARDS, 12 COMMENTS, 16 BUILDER, 64 DAILY WORDS)
+         ======================================================================= */
+      const LOCAL_KEY = "eh_hub_tg_v1";
+      const SPEAKER_SVG = '<svg class="ic" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>';
+
+      const DECKS = [
+        { id: "slang",        name: "Слова из интернета", ico: "💬", grad: "linear-gradient(135deg,#0a84ff,#5e5ce6)" },
+        { id: "tobe_phrases", name: "Фразы с to be",      ico: "⚡️", grad: "linear-gradient(135deg,#ff375f,#ff9f0a)" },
+        { id: "tobe_base",    name: "База: глагол to be", ico: "🧱", grad: "linear-gradient(135deg,#30d158,#30b0c7)" },
+        { id: "custom",       name: "Мои слова",          ico: "⭐️", grad: "linear-gradient(135deg,#bf5af2,#5e5ce6)" },
+      ];
+
+      const STARTER_CARDS = [
+        // Слова из интернета (12)
+        ["s1","slang","actually","/ˈæk.tʃu.ə.li/","на самом деле, вообще-то","This movie is actually really good!","Этот фильм на самом деле очень хорош!"],
+        ["s2","slang","literally","/ˈlɪt.ər.ə.li/","буквально, реально","I'm literally five minutes away.","Я буквально в пяти минутах."],
+        ["s3","slang","fair enough","/feər ɪˈnʌf/","справедливо, логично","Too tired tonight? Fair enough.","Устал сегодня? Вполне логично."],
+        ["s4","slang","lowkey","/ˌləʊˈkiː/","слегка, втайне, если честно","I lowkey love rainy weekends.","Мне, если честно, нравятся дождливые выходные."],
+        ["s5","slang","no worries","/nəʊ ˈwʌr.iz/","без проблем, не переживай","No worries, take your time!","Без проблем, не торопись!"],
+        ["s6","slang","makes sense","/meɪks sens/","логично, понятно","Oh, now it totally makes sense.","О, теперь всё абсолютно понятно."],
+        ["s7","slang","vibes","/vaɪbz/","вайб, атмосфера","This cafe has such cozy vibes.","В этом кафе такая уютная атмосфера."],
+        ["s8","slang","awkward","/ˈɔː.kwəd/","неловкий, нелепый","There was an awkward silence.","Повисла неловкая пауза."],
+        ["s9","slang","tbh (to be honest)","/tuː biː ˈɒn.ɪst/","честно говоря","Tbh, I'm not a big fan of coffee.","Честно говоря, я не фанат кофе."],
+        ["s10","slang","random","/ˈræn.dəm/","случайный, внезапный","That was a completely random thought.","Это была совершенно внезапная мысль."],
+        ["s11","slang","relate","/rɪˈleɪt/","понимать, чувствовать то же","I can totally relate to this meme.","Мне прямо очень близок этот мем."],
+        ["s12","slang","overrated","/ˌəʊ.vəˈreɪ.tɪd/","переоценённый","That new game is kinda overrated.","Эта новая игра слегка переоценена."],
+
+        // Фразы с to be (10)
+        ["p1","tobe_phrases","I'm in","/aɪm ɪn/","я в деле, я с вами","Pizza tonight? Count me in, I'm in!","Пицца вечером? Я в деле!"],
+        ["p2","tobe_phrases","It's up to you","/ɪts ʌp tuː juː/","решать тебе","Coffee or tea? It's up to you.","Кофе или чай? Решать тебе."],
+        ["p3","tobe_phrases","Are you kidding me?","/ɑː juː ˈkɪd.ɪŋ miː/","ты шутишь? да ладно!","Wait, are you kidding me right now?","Подожди, ты сейчас серьёзно шутишь?"],
+        ["p4","tobe_phrases","I'm on my way","/aɪm ɒn maɪ weɪ/","я уже в пути","Don't worry, I'm on my way.","Не переживай, я уже в пути."],
+        ["p5","tobe_phrases","That's fair","/ðæts feər/","это справедливо, резонно","Yeah, that's fair, good point.","Да, справедливо, хороший аргумент."],
+        ["p6","tobe_phrases","It's worth it","/ɪts wɜːθ ɪt/","оно того стоит","The view from the top — it's worth it.","Вид с вершины — оно того стоит."],
+        ["p7","tobe_phrases","I'm good","/aɪm ɡʊd/","мне достаточно, спасибо, я в порядке","More coffee? No thanks, I'm good.","Ещё кофе? Нет, спасибо, мне хватит."],
+        ["p8","tobe_phrases","Are you serious?","/ɑː juː ˈsɪə.ri.əs/","ты серьёзно?","Are you serious? That's awesome!","Ты серьёзно? Это потрясающе!"],
+        ["p9","tobe_phrases","That's insane","/ðæts ɪnˈseɪn/","это безумие, невероятно","You learned 50 words? That's insane!","Выучил 50 слов? Невероятно!"],
+        ["p10","tobe_phrases","I'm down","/aɪm daʊn/","я за, согласен","Movie later? Yeah, I'm down.","В кино позже? Да, я за."],
+
+        // База: глагол to be (10)
+        ["b1","tobe_base","I am / I'm","/aɪ æm/","я есть (1-е лицо ед. ч.)","I'm at home right now.","Я сейчас дома."],
+        ["b2","tobe_base","He / She / It is","/ɪz/","он / она / оно есть","She is my best friend.","Она моя лучшая подруга."],
+        ["b3","tobe_base","You / We / They are","/ɑːr/","ты / мы / они есть","You are always so helpful.","Ты всегда так помогаешь."],
+        ["b4","tobe_base","I'm not","/aɪm nɒt/","отрицание для I (НЕ amn't!)","I'm not busy tonight.","Я не занят сегодня вечером."],
+        ["b5","tobe_base","isn't / aren't","/ˈɪz.ənt/","отрицания для is и are","It isn't cold. They aren't late.","Не холодно. Они не опоздали."],
+        ["b6","tobe_base","Am I / Is he / Are you?","","вопрос: глагол выходит вперёд","Are you ready? — Yes, I am.","Ты готов? — Да."],
+        ["b7","tobe_base","Age: I'm 25","","возраст всегда через to be (НЕ have!)","My brother is 25 years old.","Моему брату 25 лет."],
+        ["b8","tobe_base","The money is...","","money — всегда единственное число","The money is on the table.","Деньги лежат на столе."],
+        ["b9","tobe_base","The news is...","","news — всегда единственное число","The news isn't bad today.","Новости сегодня неплохие."],
+        ["b10","tobe_base","People are...","","people — всегда множественное число","People are super friendly here.","Люди здесь очень дружелюбные."],
+      ];
+
+      const COMMENTS = [
+        { t:"This movie is ___ really good, watch it!", a:"actually", o:["actually","random","vibes","awkward"], note:"Actually = «на самом деле»." },
+        { t:"___, I'm too tired to go out tonight.", a:"Tbh", o:["Tbh","Vibes","Random","Are"], note:"Tbh (to be honest) = «честно говоря»." },
+        { t:"The money ___ on the kitchen table.", a:"is", o:["is","are","am","be"], note:"Money в английском всегда в единственном числе (is)." },
+        { t:"The news ___ very good today, sadly.", a:"isn't", o:["isn't","aren't","am not","not"], note:"News — единственное число (is / isn't)." },
+        { t:"People ___ super friendly in this city.", a:"are", o:["are","is","am","be"], note:"People — всегда множественное число (are)." },
+        { t:"— It's too pricey. — Yeah, that's ___.", a:"fair", o:["fair","lowkey","vibes","down"], note:"That's fair = «справедливо, логично»." },
+        { t:"That cafe has such cozy ___.", a:"vibes", o:["vibes","actually","relate","sure"], note:"Vibes — атмосфера, настроение места." },
+        { t:"___ you serious about this plan?", a:"Are", o:["Are","Is","Am","Do"], note:"В вопросе с you глагол Are выходит вперёд." },
+        { t:"I can totally ___ to this meme!", a:"relate", o:["relate","awkward","random","worth"], note:"Relate = «понимать, чувствовать то же самое»." },
+        { t:"I'm ___ five minutes away from home.", a:"literally", o:["literally","fair","awkward","is"], note:"Literally = «буквально, реально»." },
+        { t:"That was such an ___ silence.", a:"awkward", o:["awkward","actually","ready","down"], note:"Awkward = «неловкий»." },
+        { t:"My sister ___ 22 years old.", a:"is", o:["is","are","am","has"], note:"Возраст в английском всегда строится через to be (is)." },
+      ];
+
+      const BUILDER = [
+        { ru:"Деньги лежат на столе.", tok:["The","money","is","on","the","table."], rule:"Money — ед. ч. (is)." },
+        { ru:"Новости не очень хорошие.", tok:["The","news","isn't","very","good."], rule:"News — ед. ч. (isn't)." },
+        { ru:"Люди здесь очень дружелюбные.", tok:["People","are","very","friendly","here."], rule:"People — мн. ч. (are)." },
+        { ru:"Моему брату 25 лет.", tok:["My","brother","is","25","years","old."], rule:"Возраст строится через is." },
+        { ru:"Сегодня очень холодно.", tok:["It's","very","cold","today."], rule:"Погода начинается с It's." },
+        { ru:"Ты сейчас занят?", tok:["Are","you","busy","now?"], rule:"В вопросе Are выходит вперёд." },
+        { ru:"Ты серьёзно?", tok:["Are","you","serious?"], rule:"Are you serious? — «ты серьёзно?»" },
+        { ru:"Это несправедливо!", tok:["It","isn't","fair!"], rule:"Отрицание для it: isn't." },
+        { ru:"Решать тебе.", tok:["It's","up","to","you."], rule:"It's up to you — «решать тебе»." },
+        { ru:"Я уже в пути!", tok:["I'm","on","my","way!"], rule:"I'm on my way — «я уже в пути»." },
+        { ru:"Этот фильм на самом деле хороший.", tok:["This","movie","is","actually","good."], rule:"Actually = «на самом деле»." },
+        { ru:"Оно того стоит.", tok:["It's","worth","it."], rule:"It's worth it — «оно того стоит»." },
+        { ru:"Он уже здесь?", tok:["Is","he","here","yet?"], rule:"В вопросе Is выходит вперёд." },
+        { ru:"Я совсем не устал.", tok:["I'm","not","tired","at","all."], rule:"Отрицание для I: I'm not." },
+        { ru:"Да, я за!", tok:["Yeah,","I'm","down!"], rule:"I'm down — «я за, согласен»." },
+        { ru:"Теперь всё понятно.", tok:["Now","it","makes","sense."], rule:"Makes sense — «логично, понятно»." },
+      ];
+
+      const DAILY_CATS = ["Дом","Еда","Город","Техника","Работа","Путешествия","Природа","Эмоции"];
+      const DAILY_WORDS = [
+        // 0: Дом (8)
+        { id:"d0",  c:0, en:"blanket",  ipa:"/ˈblæŋ.kɪt/", ru:"одеяло, плед" },
+        { id:"d1",  c:0, en:"pillow",   ipa:"/ˈpɪl.əʊ/",   ru:"подушка" },
+        { id:"d2",  c:0, en:"kettle",   ipa:"/ˈket.əl/",   ru:"чайник" },
+        { id:"d3",  c:0, en:"shelf",    ipa:"/ʃelf/",      ru:"полка" },
+        { id:"d4",  c:0, en:"towel",    ipa:"/taʊəl/",     ru:"полотенце" },
+        { id:"d5",  c:0, en:"curtain",  ipa:"/ˈkɜː.tən/",  ru:"штора" },
+        { id:"d6",  c:0, en:"mirror",   ipa:"/ˈmɪr.ər/",   ru:"зеркало" },
+        { id:"d7",  c:0, en:"carpet",   ipa:"/ˈkɑː.pɪt/",  ru:"ковёр" },
+        // 1: Еда (8)
+        { id:"d8",  c:1, en:"oatmeal",  ipa:"/ˈəʊt.miːl/", ru:"овсянка" },
+        { id:"d9",  c:1, en:"pastry",   ipa:"/ˈpeɪ.stri/", ru:"выпечка" },
+        { id:"d10", c:1, en:"napkin",   ipa:"/ˈnæp.kɪn/",  ru:"салфетка" },
+        { id:"d11", c:1, en:"receipt",  ipa:"/rɪˈsiːt/",   ru:"чек" },
+        { id:"d12", c:1, en:"snack",    ipa:"/snæk/",      ru:"перекус" },
+        { id:"d13", c:1, en:"dessert",  ipa:"/dɪˈzɜːt/",   ru:"десерт" },
+        { id:"d14", c:1, en:"beverage", ipa:"/ˈbev.ər.ɪdʒ/",ru:"напиток" },
+        { id:"d15", c:1, en:"flavor",   ipa:"/ˈfleɪ.vər/", ru:"вкус, аромат" },
+        // 2: Город (8)
+        { id:"d16", c:2, en:"sidewalk", ipa:"/ˈsaɪd.wɔːk/",ru:"тротуар" },
+        { id:"d17", c:2, en:"bridge",   ipa:"/brɪdʒ/",     ru:"мост" },
+        { id:"d18", c:2, en:"subway",   ipa:"/ˈsʌb.weɪ/",  ru:"метро" },
+        { id:"d19", c:2, en:"bench",    ipa:"/bentʃ/",     ru:"скамейка" },
+        { id:"d20", c:2, en:"crosswalk",ipa:"/ˈkrɒs.wɔːk/",ru:"пешеходный переход" },
+        { id:"d21", c:2, en:"alley",    ipa:"/ˈæl.i/",     ru:"переулок, аллея" },
+        { id:"d22", c:2, en:"square",   ipa:"/skweər/",    ru:"площадь" },
+        { id:"d23", c:2, en:"traffic",  ipa:"/ˈtræf.ɪk/",  ru:"дорожное движение" },
+        // 3: Техника (8)
+        { id:"d24", c:3, en:"charger",  ipa:"/ˈtʃɑː.dʒər/",ru:"зарядка" },
+        { id:"d25", c:3, en:"screen",   ipa:"/skriːn/",    ru:"экран" },
+        { id:"d26", c:3, en:"battery",  ipa:"/ˈbæt.ər.i/", ru:"батарея" },
+        { id:"d27", c:3, en:"keyboard", ipa:"/ˈkiː.bɔːd/", ru:"клавиатура" },
+        { id:"d28", c:3, en:"earbuds",  ipa:"/ˈɪə.bʌdz/",  ru:"наушники-вкладыши" },
+        { id:"d29", c:3, en:"backup",   ipa:"/ˈbæk.ʌp/",   ru:"резервная копия" },
+        { id:"d30", c:3, en:"password", ipa:"/ˈpɑːs.wɜːd/",ru:"пароль" },
+        { id:"d31", c:3, en:"update",   ipa:"/ˈʌp.deɪt/",  ru:"обновление" },
+        // 4: Работа (8)
+        { id:"d32", c:4, en:"deadline", ipa:"/ˈded.laɪn/", ru:"крайний срок" },
+        { id:"d33", c:4, en:"meeting",  ipa:"/ˈmiː.tɪŋ/",  ru:"встреча, созвон" },
+        { id:"d34", c:4, en:"salary",   ipa:"/ˈsæl.ər.i/", ru:"зарплата" },
+        { id:"d35", c:4, en:"task",     ipa:"/tɑːsk/",     ru:"задача" },
+        { id:"d36", c:4, en:"schedule", ipa:"/ˈʃed.juːl/", ru:"расписание" },
+        { id:"d37", c:4, en:"habit",    ipa:"/ˈhæb.ɪt/",   ru:"привычка" },
+        { id:"d38", c:4, en:"project",  ipa:"/ˈprɒdʒ.ekt/",ru:"проект" },
+        { id:"d39", c:4, en:"feedback", ipa:"/ˈfiːd.bæk/", ru:"обратная связь" },
+        // 5: Путешествия (8)
+        { id:"d40", c:5, en:"luggage",  ipa:"/ˈlʌɡ.ɪdʒ/",  ru:"багаж" },
+        { id:"d41", c:5, en:"boarding", ipa:"/ˈbɔː.dɪŋ/",  ru:"посадка на рейс" },
+        { id:"d42", c:5, en:"passport", ipa:"/ˈpɑːs.pɔːt/",ru:"паспорт" },
+        { id:"d43", c:5, en:"flight",   ipa:"/flaɪt/",     ru:"перелёт, рейс" },
+        { id:"d44", c:5, en:"suitcase", ipa:"/ˈsuːt.keɪs/",ru:"чемодан" },
+        { id:"d45", c:5, en:"customs",  ipa:"/ˈkʌs.təmz/", ru:"таможня" },
+        { id:"d46", c:5, en:"itinerary",ipa:"/aɪˈtɪn.ər.ər.i/",ru:"маршрут поездки" },
+        { id:"d47", c:5, en:"souvenir", ipa:"/ˌsuː.vənˈɪər/",ru:"сувенир" },
+        // 6: Природа (8)
+        { id:"d48", c:6, en:"breeze",   ipa:"/briːz/",     ru:"лёгкий ветерок" },
+        { id:"d49", c:6, en:"fog",      ipa:"/fɒɡ/",       ru:"туман" },
+        { id:"d50", c:6, en:"sunset",   ipa:"/ˈsʌn.set/",  ru:"закат" },
+        { id:"d51", c:6, en:"rainbow",  ipa:"/ˈreɪn.bəʊ/", ru:"радуга" },
+        { id:"d52", c:6, en:"cloud",    ipa:"/klaʊd/",     ru:"облако" },
+        { id:"d53", c:6, en:"meadow",   ipa:"/ˈmed.əʊ/",   ru:"луг, поляна" },
+        { id:"d54", c:6, en:"thunder",  ipa:"/ˈθʌn.dər/",  ru:"гром" },
+        { id:"d55", c:6, en:"stream",   ipa:"/striːm/",    ru:"ручей" },
+        // 7: Эмоции (8)
+        { id:"d56", c:7, en:"relief",   ipa:"/rɪˈliːf/",   ru:"облегчение" },
+        { id:"d57", c:7, en:"curiosity",ipa:"/ˌkjʊə.riˈɒs.ə.ti/",ru:"любопытство" },
+        { id:"d58", c:7, en:"pride",    ipa:"/praɪd/",     ru:"гордость" },
+        { id:"d59", c:7, en:"anxiety",  ipa:"/æŋˈzaɪ.ə.ti/",ru:"тревога" },
+        { id:"d60", c:7, en:"joy",      ipa:"/dʒɔɪ/",      ru:"радость" },
+        { id:"d61", c:7, en:"patience", ipa:"/ˈpeɪ.ʃəns/", ru:"терпение" },
+        { id:"d62", c:7, en:"courage",  ipa:"/ˈkʌr.ɪdʒ/",  ru:"смелость" },
+        { id:"d63", c:7, en:"trust",    ipa:"/trʌst/",     ru:"доверие" },
+      ];
+
+      /* =======================================================================
+         8. STATE & PERSISTENCE (LOCAL + TELEGRAM CLOUD STORAGE)
+         ======================================================================= */
+      const state = {
+        theme: "dark", sfx: true, haptics: true, focus: false, speechRate: 1.0,
+        profileName: "Ваш профиль", customName: false, tgUsername: "", avatar: "🚀",
+        tab: "cards", practiceSub: "comments", dictSub: "all",
+        cards: [], combo: 0, bestCombo: 0, goal: 15, days: {}, updatedAt: 0,
+        confirmReset: false, diagResults: null,
+
+        cDeck: "slang", cIdx: 0, cFlipped: false, cHideLearned: false, cOrder: null,
+        lCard: null, lOpts: [], lAns: false, lSel: null, lHint: false, lScore: 0, lTotal: 0,
+        cmIdx: 0, cmScore: 0, cmAns: false, cmSel: null, cmDone: false,
+        bIdx: 0, bBank: [], bSel: [], bChecked: false, bOk: false,
+        dCat: "all", dQuiz: false, dQPool: [], dQIdx: 0, dQScore: 0, dQOpts: [], dQAns: false, dQSel: null, dQDone: false,
+        vFilter: "all", vSearch: "",
+      };
+
+      const todayKey = (off = 0) => {
+        const d = new Date(); d.setDate(d.getDate() - off);
+        return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+      };
+      const todayCount = () => Number(state.days[todayKey()] || 0);
+
+      function calcStreak() {
+        let s = 0, start = todayCount() > 0 ? 0 : 1;
+        for (let i = start; i < 365; i++) {
+          if ((state.days[todayKey(i)] || 0) > 0) s++; else break;
+        }
+        return s;
+      }
+
+      function buildCorePayload() {
+        const learned = {};
+        state.cards.forEach((c) => { if (c.learned) learned[c.id] = 1; });
+        return {
+          theme: state.theme, sfx: state.sfx, haptics: state.haptics,
+          profileName: state.profileName, customName: state.customName, avatar: state.avatar,
+          goal: state.goal, bestCombo: state.bestCombo, days: state.days,
+          learned, updatedAt: state.updatedAt,
+        };
+      }
+
+      function saveState() {
+        safeRun("saveState", () => {
+          state.updatedAt = Date.now();
+          const core = buildCorePayload();
+          const custom = state.cards.filter((c) => c.custom);
+          SafeStorage.set(LOCAL_KEY, JSON.stringify({ ...core, custom }));
+          CloudSync.scheduleSave();
+        });
+      }
+
+      function applySavedPayload(saved, customList) {
+        if (!saved) return;
+        state.theme = saved.theme === "light" ? "light" : "dark";
+        state.sfx = saved.sfx === false ? false : true;
+        state.haptics = saved.haptics === false ? false : true;
+        if (saved.profileName) state.profileName = String(saved.profileName);
+        state.customName = Boolean(saved.customName);
+        if (saved.avatar) state.avatar = String(saved.avatar);
+        state.goal = [10, 15, 20, 30].includes(saved.goal) ? saved.goal : 15;
+        state.bestCombo = Number(saved.bestCombo) || 0;
+        state.days = saved.days || {};
+        state.updatedAt = Number(saved.updatedAt) || 0;
+        const lm = saved.learned || {};
+        const built = STARTER_CARDS.map(([id, deck, en, ipa, ru, exEn, exRu]) => ({
+          id, deck, en, ipa, ru, exEn, exRu, learned: Boolean(lm[id]), custom: false,
+        }));
+        const rawCustom = Array.isArray(customList) ? customList : (Array.isArray(saved.custom) ? saved.custom : []);
+        const custom = rawCustom.map((c) => ({ ...c, deck: "custom", custom: true, learned: Boolean(c.learned || lm[c.id]) }));
+        state.cards = [...built, ...custom];
+      }
+
+      function applyTelegramUser() {
+        const u = TelegramBridge.getUser();
+        if (!u) return;
+        if (u.username) state.tgUsername = "@" + u.username;
+        if (!state.customName) {
+          const full = [u.first_name, u.last_name].filter(Boolean).join(" ").trim();
+          if (full) state.profileName = full;
+        }
+      }
+
+      function loadState() {
+        safeRun("loadState", () => {
+          let saved = null;
+          try { saved = JSON.parse(SafeStorage.get(LOCAL_KEY) || "null"); } catch (e) {}
+          if (saved) applySavedPayload(saved, saved.custom);
+          else {
+            state.cards = STARTER_CARDS.map(([id, deck, en, ipa, ru, exEn, exRu]) => ({
+              id, deck, en, ipa, ru, exEn, exRu, learned: false, custom: false,
+            }));
+          }
+          applyTelegramUser();
+        });
+      }
+
+      /* =======================================================================
+         9. HELPERS, HEADER UPDATE, TOAST, MILESTONES & CONFETTI
+         ======================================================================= */
+      const esc = (s) => String(s ?? "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+      const deckName = (id) => (DECKS.find((d) => d.id === id) || DECKS[3]).name;
+      const isModalOpen = () => Boolean(document.querySelector(".modal-overlay.open"));
+
+      let toastTimer = null, mileTimer = null;
+      function showToast(msg) {
+        const el = document.getElementById("toast");
+        if (!el) return;
+        el.textContent = msg;
+        el.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.remove("show"), 2400);
+      }
+
+      function spawnConfetti() {
+        safeRun("spawnConfetti", () => {
+          const colors = ["#0a84ff","#30d158","#ff9f0a","#ff375f","#bf5af2"];
+          for (let i = 0; i < 18; i++) {
+            const p = document.createElement("div");
+            p.className = "confetti-piece";
+            p.style.left = (Math.random() * 94 + 3).toFixed(1) + "vw";
+            p.style.background = colors[i % colors.length];
+            p.style.animationDelay = (Math.random() * 0.25).toFixed(2) + "s";
+            document.body.appendChild(p);
+            setTimeout(() => p.remove(), 1600);
+          }
+        });
+      }
+
+      function showMilestone(n) {
+        const el = document.getElementById("milestone-banner");
+        if (!el) return;
+        el.innerHTML = '<span style="font-size:22px;">🔥</span><div><div style="font-weight:800;font-size:14px;">' + n + ' подряд!</div><div style="font-size:12px;color:var(--muted);">Отличный ритм — продолжайте!</div></div>';
+        el.classList.add("show");
+        spawnConfetti();
+        clearTimeout(mileTimer);
+        mileTimer = setTimeout(() => el.classList.remove("show"), 2500);
+      }
+
+      function recordProgress(correct) {
+        if (correct) {
+          const k = todayKey();
+          state.days[k] = (state.days[k] || 0) + 1;
+          state.combo++;
+          if (state.combo > state.bestCombo) state.bestCombo = state.combo;
+          if ([3, 5, 10, 15].includes(state.combo) || (state.combo >= 20 && state.combo % 5 === 0)) {
+            SoundEngine.milestone();
+            HapticEngine.notify("success");
+            showMilestone(state.combo);
+          } else {
+            SoundEngine.success();
+            HapticEngine.impact("light");
+          }
+        } else {
+          state.combo = 0;
+          SoundEngine.retry();
+          HapticEngine.notify("warning");
+        }
+        saveState();
+        updateHeader();
+      }
+
+      function updateHeader() {
+        safeRun("updateHeader", () => {
+          document.documentElement.setAttribute("data-theme", state.theme);
+          TelegramBridge.syncTheme(state.theme);
+          const cnt = todayCount(), g = state.goal, pct = Math.min(1, cnt / g), circ = 2 * Math.PI * 14;
+          const ring = document.getElementById("hdrRing");
+          const txt = document.getElementById("hdrProgTxt");
+          const str = document.getElementById("hdrStreakTxt");
+          const cp = document.getElementById("hdrComboPill");
+          if (ring) ring.style.strokeDashoffset = (circ * (1 - pct)).toFixed(2);
+          if (txt) txt.textContent = cnt + "/" + g;
+          if (str) str.textContent = "🔥 " + calcStreak();
+          if (cp) {
+            if (state.combo >= 2) { cp.textContent = "🔥 " + state.combo; cp.classList.remove("hidden"); }
+            else cp.classList.add("hidden");
+          }
+        });
+      }
+
+      function openModal(id) {
+        const el = document.getElementById(id);
+        if (el) el.classList.add("open");
+        TelegramBridge.syncBackButton();
+      }
+      function closeModal(id) {
+        const el = document.getElementById(id);
+        if (el) el.classList.remove("open");
+        TelegramBridge.syncBackButton();
+      }
+      function closeAllModals() {
+        document.querySelectorAll(".modal-overlay.open").forEach((m) => m.classList.remove("open"));
+        TelegramBridge.syncBackButton();
+      }
+
+      /* =======================================================================
+         10. TAB 1: FLASHCARDS (CAROUSEL + LIVE SWIPE + TRIPLE iOS ANTI-MIRROR)
+         ======================================================================= */
+      function getDeckCards() {
+        let list = state.cards.filter((c) => c.deck === state.cDeck);
+        if (state.cHideLearned) list = list.filter((c) => !c.learned);
+        if (state.cOrder && state.cOrder.length) {
+          const map = new Map(list.map((c) => [c.id, c]));
+          const ord = state.cOrder.map((id) => map.get(id)).filter(Boolean);
+          list.forEach((c) => { if (!ord.includes(c)) ord.push(c); });
+          list = ord;
+        }
+        return list;
+      }
+
+      function renderCards(popIn = false) {
+        const car = document.getElementById("deckCarousel");
+        if (car) {
+          const r = 11, circ = 2 * Math.PI * r;
+          car.innerHTML = DECKS.map((d) => {
+            const all = state.cards.filter((c) => c.deck === d.id);
+            const done = all.filter((c) => c.learned).length;
+            const pct = all.length ? done / all.length : 0;
+            const isDone = all.length > 0 && done === all.length;
+            return (
+              '<button type="button" class="deck-pill ' + (d.id === state.cDeck ? "active" : "") + '" data-action="select-deck" data-val="' + d.id + '">' +
+                '<div class="deck-ico" style="background:' + d.grad + '">' + d.ico + "</div>" +
+                '<div class="deck-info"><div class="deck-name">' + esc(d.name) + '</div><div class="deck-cnt tabular">' + done + "/" + all.length + "</div></div>" +
+                '<div class="deck-ring ' + (isDone ? "done" : "") + '">' +
+                  '<svg viewBox="0 0 28 28"><circle class="deck-ring-tr" cx="14" cy="14" r="' + r + '"/><circle class="deck-ring-fl" cx="14" cy="14" r="' + r + '" stroke-dasharray="' + circ.toFixed(1) + '" stroke-dashoffset="' + (circ * (1 - pct)).toFixed(1) + '"/></svg>' +
+                  (isDone ? '<span class="deck-ring-chk">✓</span>' : "") +
+                "</div>" +
+              "</button>"
+            );
+          }).join("");
+        }
+
+        const allInDeck = state.cards.filter((c) => c.deck === state.cDeck);
+        const doneDeck = allInDeck.filter((c) => c.learned).length;
+        const pctDeck = allInDeck.length ? Math.round((doneDeck / allInDeck.length) * 100) : 0;
+        const sumEl = document.getElementById("deckSummary");
+        const fName = document.getElementById("focusDeckName");
+        const fFill = document.getElementById("focusProgFill");
+        if (sumEl) sumEl.textContent = doneDeck + "/" + allInDeck.length + " (" + pctDeck + "%)";
+        if (fName) fName.textContent = deckName(state.cDeck);
+        if (fFill) fFill.style.width = pctDeck + "%";
+
+        const list = getDeckCards();
+        const stage = document.getElementById("cardStage");
+        const actions = document.getElementById("cardActions");
+        if (!stage) return;
+
+        if (!list.length) {
+          if (actions) actions.classList.add("hidden");
+          stage.innerHTML =
+            '<div class="surface" style="text-align:center;padding:34px 18px;">' +
+              '<h3 style="margin:0 0 6px;">' + (state.cDeck === "custom" ? "Пока нет своих слов" : "Все слова в колоде выучены!") + "</h3>" +
+              '<p style="color:var(--muted);font-size:13.5px;margin:0 0 16px;">' + (state.cDeck === "custom" ? "Нажмите «+» в шапке, чтобы добавить своё слово." : "Отключите «Скрыть выученные» или выберите другую колоду.") + "</p>" +
+              (state.cDeck === "custom" ? '<button type="button" class="btn-primary" data-action="open-add">+ Добавить слово</button>' : "") +
+            "</div>";
+          return;
+        }
+
+        if (actions) actions.classList.remove("hidden");
+        if (state.cIdx >= list.length) state.cIdx = 0;
+        if (state.cIdx < 0) state.cIdx = list.length - 1;
+        const c = list[state.cIdx];
+        const fCnt = document.getElementById("focusCounter");
+        if (fCnt) fCnt.textContent = (state.cIdx + 1) + " / " + list.length;
+
+        const wordSize = c.en.length <= 10 ? "lg" : (c.en.length <= 18 ? "md" : "sm");
+        const spLbl = state.speechRate === 1 ? "1×" : "0.75×";
+
+        stage.innerHTML =
+          '<div class="card-stage" id="cardScene">' +
+            '<div class="card-swipe-wrap ' + (popIn ? "pop-in" : "") + '" id="cardSwipeWrap">' +
+              '<div class="swipe-stamp right" id="stampRight">Знаю ✓</div>' +
+              '<div class="swipe-stamp left" id="stampLeft">Повторить ↺</div>' +
+              '<div class="card-tilt" id="cardTilt">' +
+                '<div class="card-3d ' + (state.cFlipped ? "is-flipped" : "") + '" id="card3d">' +
+                  '<div class="card-face card-front">' +
+                    '<div class="card-glare"></div>' +
+                    '<div class="card-top">' +
+                      '<div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;"><span class="badge">' + esc(deckName(c.deck)) + '</span><span class="badge ' + (c.learned ? "green" : "amber") + '">' + (c.learned ? "Выучено" : "Изучаю") + "</span></div>" +
+                      '<div style="display:flex;gap:6px;align-items:center;"><button type="button" class="speed-chip" data-action="toggle-speed">' + spLbl + '</button><button type="button" class="audio-btn" data-action="speak-card" data-id="' + esc(c.id) + '" data-val="en" aria-label="Озвучить">' + SPEAKER_SVG + "</button></div>" +
+                    "</div>" +
+                    '<div class="card-mid"><div class="card-word ' + wordSize + '">' + esc(c.en) + "</div>" + (c.ipa ? '<div class="card-ipa">' + esc(c.ipa) + "</div>" : "") + "</div>" +
+                    '<div class="card-bot tabular">' + (state.cIdx + 1) + " / " + list.length + " · Нажмите или свайпните</div>" +
+                  "</div>" +
+                  '<div class="card-face card-back">' +
+                    '<div class="card-glare"></div>' +
+                    '<div class="card-top"><span class="badge">Перевод</span><button type="button" class="audio-btn" data-action="speak-card" data-id="' + esc(c.id) + '" data-val="en" aria-label="Озвучить">' + SPEAKER_SVG + "</button></div>" +
+                    '<div class="card-mid">' +
+                      '<div class="card-ru">' + esc(c.ru) + "</div>" +
+                      (c.exEn ? '<div class="card-ex"><div><div class="card-ex-en">' + esc(c.exEn) + '</div>' + (c.exRu ? '<div class="card-ex-ru">' + esc(c.exRu) + "</div>" : "") + '</div><button type="button" class="audio-btn sm" data-action="speak-card" data-id="' + esc(c.id) + '" data-val="ex" aria-label="Озвучить пример">' + SPEAKER_SVG + "</button></div>" : "") +
+                    "</div>" +
+                    '<div class="card-bot">Нажмите, чтобы вернуть слово</div>' +
+                  "</div>" +
+                "</div>" +
+              "</div>" +
+            "</div>" +
+          "</div>";
+      }
+
+      function flipCard() {
+        const el = document.getElementById("card3d");
+        if (!el) return;
+        state.cFlipped = !state.cFlipped;
+        el.classList.toggle("is-flipped", state.cFlipped);
+        SoundEngine.flip();
+        HapticEngine.impact("light");
+      }
+
+      function answerCard(known, fromSwipe = false) {
+        const list = getDeckCards();
+        if (!list.length) return;
+        const c = list[state.cIdx];
+        c.learned = known;
+        recordProgress(known);
+        state.cFlipped = false;
+        const nextList = getDeckCards();
+        if (nextList.length) state.cIdx = (state.cIdx + (known && state.cHideLearned ? 0 : 1)) % nextList.length;
+        renderCards(fromSwipe);
+      }
+
+      function toggleFocus(force) {
+        state.focus = typeof force === "boolean" ? force : !state.focus;
+        document.body.classList.toggle("focus-mode", state.focus);
+        SoundEngine.pop();
+        HapticEngine.selection();
+        TelegramBridge.syncBackButton();
+      }
+
+      /* =======================================================================
+         11. TAB 2: LISTENING (НА СЛУХ)
+         ======================================================================= */
+      function nextListen(autoPlay) {
+        const pool = state.cards.filter((c) => c.en && c.ru);
+        if (pool.length < 4) return;
+        const pick = pool[Math.floor(Math.random() * pool.length)];
+        const dist = pool.filter((c) => c.id !== pick.id).sort(() => Math.random() - 0.5).slice(0, 3);
+        state.lCard = pick;
+        state.lOpts = [pick, ...dist].sort(() => Math.random() - 0.5);
+        state.lAns = false; state.lSel = null; state.lHint = false;
+        renderListening();
+        if (autoPlay) setTimeout(playListen, 120);
+      }
+
+      function playListen() {
+        if (!state.lCard) return;
+        SpeechManager.speak(state.lCard.en, { rate: state.speechRate, isListen: true });
+      }
+
+      function renderListening() {
+        const st = document.getElementById("listeningStage");
+        if (!st) return;
+        if (!state.lCard) { nextListen(false); return; }
+        const t = state.lCard;
+        st.innerHTML =
+          '<div class="row-between">' +
+            '<div style="display:flex;gap:6px;align-items:center;"><span class="badge">Аудирование</span><span class="badge green tabular">Счёт: ' + state.lScore + "/" + state.lTotal + "</span></div>" +
+            '<div style="display:flex;gap:6px;">' +
+              '<button type="button" class="btn-secondary" style="padding:6px 10px;font-size:12px;" data-action="listen-speed">' + (state.speechRate === 1 ? "1×" : "0.75×") + "</button>" +
+              '<button type="button" class="btn-tint" style="padding:6px 10px;font-size:12px;" data-action="listen-hint">' + (state.lHint ? "Скрыть текст" : "Показать текст") + "</button>" +
+            "</div>" +
+          "</div>" +
+          '<div class="stage-box">' +
+            '<div class="wave" id="listenWave">' + "<span></span>".repeat(12) + "</div>" +
+            '<button type="button" class="play-big" data-action="listen-play" aria-label="Прослушать"><svg class="ic" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><polygon points="7 4 20 12 7 20 7 4"/></svg></button>' +
+            (state.lHint || state.lAns ? '<div style="font-size:19px;font-weight:800;">' + esc(t.en) + "</div>" : '<div style="font-size:13px;color:var(--muted);">Нажмите Play и выберите перевод</div>') +
+          "</div>" +
+          '<div class="opts-grid">' +
+            state.lOpts.map((o) => {
+              let cls = "";
+              if (state.lAns) cls = o.id === t.id ? "correct" : (o.id === state.lSel ? "wrong" : "muted");
+              return '<button type="button" class="opt-btn ' + cls + '" data-action="listen-opt" data-id="' + esc(o.id) + '" ' + (state.lAns ? "disabled" : "") + ">" + esc(o.ru) + "</button>";
+            }).join("") +
+          "</div>" +
+          (state.lAns ? '<div class="feedback-box"><div><strong>' + esc(t.en) + "</strong> — " + esc(t.ru) + '</div><button type="button" class="btn-primary" data-action="listen-next">Дальше →</button></div>' : "");
+      }
+
+      /* =======================================================================
+         12. TAB 3: PRACTICE (КОММЕНТАРИИ + КОНСТРУКТОР)
+         ======================================================================= */
+      function loadBuilder() {
+        const item = BUILDER[state.bIdx % BUILDER.length];
+        state.bBank = item.tok.map((t, i) => ({ id: i, t, used: false })).sort(() => Math.random() - 0.5);
+        state.bSel = []; state.bChecked = false; state.bOk = false;
+      }
+
+      function renderPractice() {
+        const seg = document.getElementById("practiceSeg");
+        if (seg) {
+          seg.setAttribute("data-pos", state.practiceSub === "comments" ? "0" : "1");
+          seg.querySelectorAll(".seg-btn").forEach((b) => b.classList.toggle("active", b.dataset.val === state.practiceSub));
+        }
+        const st = document.getElementById("practiceStage");
+        if (!st) return;
+
+        if (state.practiceSub === "comments") {
+          if (state.cmDone) {
+            st.innerHTML = '<div style="text-align:center;padding:24px 10px;"><h3 style="margin:0 0 8px;">Раунд завершён!</h3><p style="color:var(--muted);margin:0 0 16px;">Результат: <strong>' + state.cmScore + " / " + COMMENTS.length + '</strong></p><button type="button" class="btn-primary" data-action="cm-restart">Начать заново</button></div>';
+            return;
+          }
+          const q = COMMENTS[state.cmIdx];
+          const users = ["@alex_dev","@kate_vibes","@night_owl","@max_plays"];
+          const cols = ["#0a84ff","#30d158","#bf5af2","#ff9f0a"];
+          const u = users[state.cmIdx % users.length], col = cols[state.cmIdx % cols.length];
+          const blankCls = state.cmAns ? (state.cmSel === q.a ? "ok" : "bad") : "";
+          const htmlText = esc(q.t).replace("___", '<span class="blank-slot ' + blankCls + '">' + (state.cmAns ? esc(q.a) : "___") + "</span>");
+
+          st.innerHTML =
+            '<div class="row-between"><span class="tabular" style="font-size:13px;color:var(--muted);font-weight:600;">Комментарий ' + (state.cmIdx + 1) + " / " + COMMENTS.length + '</span><span class="badge green">Верно: ' + state.cmScore + "</span></div>" +
+            '<div class="comment-box">' +
+              '<div class="comment-meta"><div class="avatar-dot" style="background:' + col + '">' + u.slice(1,3).toUpperCase() + '</div><div><div style="font-weight:700;font-size:13.5px;">' + u + '</div><div style="font-size:11px;color:var(--muted);">2 ч назад</div></div></div>' +
+              '<div class="comment-body">' + htmlText + "</div>" +
+              (state.cmAns ? '<div style="font-size:12.5px;color:var(--amber);font-weight:600;">' + esc(q.note) + "</div>" : "") +
+            "</div>" +
+            '<div class="opts-grid">' +
+              q.o.map((opt) => {
+                let cls = "";
+                if (state.cmAns) cls = opt === q.a ? "correct" : (opt === state.cmSel ? "wrong" : "muted");
+                return '<button type="button" class="opt-btn ' + cls + '" data-action="cm-opt" data-val="' + esc(opt) + '" ' + (state.cmAns ? "disabled" : "") + ">" + esc(opt) + "</button>";
+              }).join("") +
+            "</div>" +
+            (state.cmAns ? '<div style="margin-top:14px;display:flex;justify-content:flex-end;"><button type="button" class="btn-primary" data-action="cm-next">Дальше →</button></div>' : "");
+        } else {
+          if (!state.bBank.length) loadBuilder();
+          const item = BUILDER[state.bIdx % BUILDER.length], full = item.tok.join(" ");
+          st.innerHTML =
+            '<div class="row-between"><span class="badge">Конструктор</span><span class="tabular" style="font-size:13px;color:var(--muted);font-weight:600;">' + ((state.bIdx % BUILDER.length) + 1) + " / " + BUILDER.length + "</span></div>" +
+            '<div style="font-size:18px;font-weight:700;margin-bottom:12px;">' + esc(item.ru) + "</div>" +
+            '<div class="tray ' + (state.bChecked ? (state.bOk ? "ok" : "bad") : "") + '">' +
+              (state.bSel.length
+                ? state.bSel.map((x, i) => '<button type="button" class="chip placed" data-action="b-rem" data-val="' + i + '" ' + (state.bChecked ? "disabled" : "") + ">" + esc(x.t) + "</button>").join("")
+                : '<span style="font-size:13px;color:var(--muted);">Нажимайте на слова ниже...</span>') +
+            "</div>" +
+            '<div class="chip-bank">' +
+              state.bBank.map((b) => '<button type="button" class="chip ' + (b.used ? "used" : "") + '" data-action="b-pick" data-id="' + b.id + '" ' + (b.used || state.bChecked ? "disabled" : "") + ">" + esc(b.t) + "</button>").join("") +
+            "</div>" +
+            (!state.bChecked
+              ? '<div class="row-between" style="margin-bottom:0;"><div style="display:flex;gap:6px;"><button type="button" class="btn-secondary" data-action="b-reset">Сбросить</button><button type="button" class="btn-tint" data-action="b-hint">Подсказка</button></div><button type="button" class="btn-primary" data-action="b-check" ' + (!state.bSel.length ? "disabled" : "") + ">Проверить</button></div>"
+              : '<div class="feedback-box"><div><div style="font-weight:700;color:' + (state.bOk ? "var(--green)" : "var(--red)") + ';">' + (state.bOk ? "Верно!" : "Правильный вариант:") + '</div><div style="font-weight:700;margin-top:2px;">' + esc(full) + '</div><div style="font-size:12px;color:var(--muted);margin-top:2px;">' + esc(item.rule) + '</div></div><div style="display:flex;gap:8px;"><button type="button" class="audio-btn" data-action="b-speak" aria-label="Озвучить">' + SPEAKER_SVG + '</button><button type="button" class="btn-primary" data-action="b-next">Дальше →</button></div></div>');
+        }
+      }
+
+      /* =======================================================================
+         13. TAB 4: DAILY WORDS (64 NOUNS + MINI-QUIZ)
+         ======================================================================= */
+      function startDailyQuiz() {
+        const pool = (state.dCat === "all" ? DAILY_WORDS : DAILY_WORDS.filter((w) => String(w.c) === state.dCat))
+          .slice().sort(() => Math.random() - 0.5).slice(0, 8);
+        state.dQPool = pool; state.dQIdx = 0; state.dQScore = 0; state.dQDone = false;
+        prepDailyQuiz();
+      }
+
+      function prepDailyQuiz() {
+        const q = state.dQPool[state.dQIdx];
+        if (!q) { state.dQDone = true; return; }
+        const dist = DAILY_WORDS.filter((w) => w.id !== q.id).sort(() => Math.random() - 0.5).slice(0, 3);
+        state.dQOpts = [q, ...dist].sort(() => Math.random() - 0.5);
+        state.dQAns = false; state.dQSel = null;
+      }
+
+      function renderDaily() {
+        const st = document.getElementById("dailyStage");
+        if (!st) return;
+
+        if (state.dQuiz) {
+          if (state.dQDone || !state.dQPool.length) {
+            st.innerHTML = '<div class="surface" style="text-align:center;padding:28px 16px;"><h3 style="margin:0 0 8px;">Мини-квиз завершён!</h3><p style="color:var(--muted);margin:0 0 16px;">Результат: <strong>' + state.dQScore + " / " + state.dQPool.length + '</strong></p><button type="button" class="btn-primary" data-action="dq-toggle">К списку слов</button></div>';
+            return;
+          }
+          const q = state.dQPool[state.dQIdx];
+          st.innerHTML =
+            '<div class="surface">' +
+              '<div class="row-between"><button type="button" class="btn-secondary" data-action="dq-toggle">← Список</button><span class="tabular" style="font-size:13px;color:var(--muted);font-weight:600;">' + (state.dQIdx + 1) + " / " + state.dQPool.length + "</span></div>" +
+              '<div class="stage-box">' +
+                '<span class="badge" style="margin-bottom:8px;">' + DAILY_CATS[q.c] + "</span>" +
+                '<div style="font-size:26px;font-weight:800;">' + esc(q.en) + "</div>" +
+                '<div class="card-ipa" style="margin-bottom:12px;">' + esc(q.ipa) + "</div>" +
+                '<button type="button" class="btn-tint" data-action="speak-daily" data-id="' + q.id + '">' + SPEAKER_SVG + " Озвучить</button>" +
+              "</div>" +
+              '<div class="opts-grid">' +
+                state.dQOpts.map((o) => {
+                  let cls = "";
+                  if (state.dQAns) cls = o.id === q.id ? "correct" : (o.id === state.dQSel ? "wrong" : "muted");
+                  return '<button type="button" class="opt-btn ' + cls + '" data-action="dq-opt" data-id="' + o.id + '" ' + (state.dQAns ? "disabled" : "") + ">" + esc(o.ru) + "</button>";
+                }).join("") +
+              "</div>" +
+              (state.dQAns ? '<div style="margin-top:14px;display:flex;justify-content:flex-end;"><button type="button" class="btn-primary" data-action="dq-next">Дальше →</button></div>' : "") +
+            "</div>";
+          return;
+        }
+
+        const list = state.dCat === "all" ? DAILY_WORDS : DAILY_WORDS.filter((w) => String(w.c) === state.dCat);
+        const pills = [{ id: "all", l: "Все (64)" }, ...DAILY_CATS.map((name, i) => ({ id: String(i), l: name }))];
+
+        st.innerHTML =
+          '<div class="row-between">' +
+            '<h3 style="margin:0;font-size:17px;font-weight:800;">Слова дня</h3>' +
+            '<button type="button" class="btn-primary" style="padding:8px 13px;font-size:12.5px;" data-action="dq-toggle">Мини-квиз</button>' +
+          "</div>" +
+          '<div class="pill-strip">' +
+            pills.map((p) => '<button type="button" class="pill-item ' + (state.dCat === p.id ? "active" : "") + '" data-action="d-cat" data-val="' + p.id + '">' + esc(p.l) + "</button>").join("") +
+          "</div>" +
+          '<div class="daily-grid">' +
+            list.map((w) => {
+              const added = state.cards.some((c) => c.custom && c.en.toLowerCase() === w.en.toLowerCase());
+              return (
+                '<div class="daily-card">' +
+                  '<div class="row-between" style="margin-bottom:0;"><span class="badge">' + DAILY_CATS[w.c] + '</span><button type="button" class="audio-btn sm" data-action="speak-daily" data-id="' + w.id + '" aria-label="Озвучить">' + SPEAKER_SVG + "</button></div>" +
+                  '<div><strong style="font-size:17px;">' + esc(w.en) + '</strong> <span style="font-size:12px;color:var(--muted);font-family:monospace;">' + esc(w.ipa) + "</span></div>" +
+                  '<div style="font-size:14px;color:var(--accent);font-weight:600;">' + esc(w.ru) + "</div>" +
+                  '<button type="button" class="btn-secondary" style="width:100%;padding:7px;font-size:12px;' + (added ? "background:var(--green-soft);color:var(--green);border-color:transparent;" : "") + '" data-action="daily-to-deck" data-id="' + w.id + '" ' + (added ? "disabled" : "") + ">" + (added ? "✓ В моих словах" : "+ В мои слова") + "</button>" +
+                "</div>"
+              );
+            }).join("") +
+          "</div>";
+      }
+
+      /* =======================================================================
+         14. TAB 5: DICTIONARY & POCKET CHEAT SHEET
+         ======================================================================= */
+      function renderDictionary() {
+        const seg = document.getElementById("dictSeg");
+        if (seg) {
+          seg.setAttribute("data-pos", state.dictSub === "all" ? "0" : "1");
+          seg.querySelectorAll(".seg-btn").forEach((b) => b.classList.toggle("active", b.dataset.val === state.dictSub));
+        }
+        const st = document.getElementById("dictionaryStage");
+        if (!st) return;
+
+        if (state.dictSub === "all") {
+          const filters = [{ id: "all", l: "Все" }, { id: "learning", l: "Изучаю" }, { id: "learned", l: "Выучено" }, { id: "custom", l: "Мои" }];
+          const q = state.vSearch.trim().toLowerCase();
+          const list = state.cards.filter((c) => {
+            if (state.vFilter === "learning" && c.learned) return false;
+            if (state.vFilter === "learned" && !c.learned) return false;
+            if (state.vFilter === "custom" && !c.custom) return false;
+            if (q && !c.en.toLowerCase().includes(q) && !c.ru.toLowerCase().includes(q)) return false;
+            return true;
+          });
+          st.innerHTML =
+            '<input type="text" id="dictSearchInp" class="form-inp" value="' + esc(state.vSearch) + '" placeholder="Фильтр по словарю..." />' +
+            '<div class="pill-strip">' +
+              filters.map((f) => '<button type="button" class="pill-item ' + (state.vFilter === f.id ? "active" : "") + '" data-action="v-filter" data-val="' + f.id + '">' + f.l + "</button>").join("") +
+            "</div>" +
+            (list.length
+              ? '<div class="ios-list">' + list.map((c) =>
+                  '<div class="ios-row">' +
+                    '<div style="min-width:0;flex:1;">' +
+                      '<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;"><strong>' + esc(c.en) + '</strong><button type="button" class="audio-btn sm" data-action="speak-card" data-id="' + esc(c.id) + '" data-val="en" aria-label="Озвучить">' + SPEAKER_SVG + "</button></div>" +
+                      '<div style="font-size:12.5px;color:var(--muted);margin-top:2px;">' + esc(c.ru) + "</div>" +
+                    "</div>" +
+                    '<div style="display:flex;align-items:center;gap:6px;flex-shrink:0;">' +
+                      '<button type="button" class="badge ' + (c.learned ? "green" : "amber") + '" data-action="v-toggle" data-id="' + esc(c.id) + '">' + (c.learned ? "✓ Знаю" : "Изучаю") + "</button>" +
+                      (c.custom ? '<button type="button" class="icon-btn" style="width:28px;height:28px;color:var(--red);" data-action="v-del" data-id="' + esc(c.id) + '" aria-label="Удалить">✕</button>' : "") +
+                    "</div>" +
+                  "</div>"
+                ).join("") + "</div>"
+              : '<div class="surface" style="text-align:center;color:var(--muted);">Ничего не найдено</div>');
+        } else {
+          st.innerHTML =
+            '<div class="sec-lbl">Глагол to be (am / is / are)</div>' +
+            '<div class="ios-list">' +
+              '<div class="ios-row"><div><strong>I am (I\'m)</strong> — я есть · Отрицание: <strong>I\'m not</strong> (НЕ amn\'t!)</div></div>' +
+              '<div class="ios-row"><div><strong>He / She / It is (\'s)</strong> — он / она / оно · Отрицание: <strong>isn\'t</strong></div></div>' +
+              '<div class="ios-row"><div><strong>You / We / They are (\'re)</strong> — ты / мы / они · Отрицание: <strong>aren\'t</strong></div></div>' +
+              '<div class="ios-row"><div><strong>Вопросы:</strong> глагол выходит вперёд — <em>Are you ready? Is he here?</em></div></div>' +
+            "</div>" +
+            '<div class="sec-lbl">Главные ловушки для русскоязычных</div>' +
+            '<div class="ios-list">' +
+              '<div class="ios-row"><div><strong>Возраст через to be:</strong> I\'m 25 (НЕ I have 25).</div></div>' +
+              '<div class="ios-row"><div><strong>Money → is:</strong> The money is on the table. (единственное число!)</div></div>' +
+              '<div class="ios-row"><div><strong>News → is:</strong> The news isn\'t bad today. (единственное число!)</div></div>' +
+              '<div class="ios-row"><div><strong>People → are:</strong> People are very friendly here. (множественное!)</div></div>' +
+              '<div class="ios-row"><div><strong>Погода → It\'s:</strong> It\'s cold today. (всегда с It!)</div></div>' +
+            "</div>" +
+            '<div class="sec-lbl">Живые фразы из интернета</div>' +
+            '<div class="ios-list">' +
+              '<div class="ios-row"><div><strong>Fair enough</strong> — справедливо, логично</div></div>' +
+              '<div class="ios-row"><div><strong>No worries</strong> — без проблем, не переживай</div></div>' +
+              '<div class="ios-row"><div><strong>Makes sense</strong> — логично, понятно</div></div>' +
+              '<div class="ios-row"><div><strong>I\'m down / I\'m in</strong> — я за, я в деле</div></div>' +
+            "</div>";
+        }
+      }
+
+      /* =======================================================================
+         15. MODALS: SETTINGS, 6-SUITE SELF-DIAGNOSTICS & SPOTLIGHT SEARCH
+         ======================================================================= */
+      function renderSettings() {
+        const body = document.getElementById("settingsBody");
+        if (!body) return;
+        const avatars = ["🚀","🦊","🦉","⚡️","🎧","🌟","🐱","🎯"];
+        const totalLearned = state.cards.filter((c) => c.learned).length;
+        const cnt = todayCount(), g = state.goal, pct = Math.min(1, cnt / g), circ = 2 * Math.PI * 36;
+        const syncStatus = CloudSync.getStatus();
+        const isCloud = TelegramBridge.hasCloudStorage();
+        const diagHtml = state.diagResults
+          ? '<div class="diag-list">' +
+              state.diagResults.checks.map((c) => '<div class="diag-row"><span>' + (c.ok ? "✅" : "❌") + '</span><div><div style="font-weight:700;">' + esc(c.title) + '</div><div style="color:var(--muted);margin-top:2px;">' + esc(c.detail) + "</div></div></div>").join("") +
+            "</div>"
+          : "";
+
+        body.innerHTML =
+          '<div class="sec-lbl" style="margin-top:0;">Профиль</div>' +
+          '<div class="ios-list" style="padding:14px;">' +
+            '<div style="display:flex;align-items:center;gap:12px;margin-bottom:10px;">' +
+              '<div style="width:46px;height:46px;border-radius:14px;background:var(--accent-soft);display:flex;align-items:center;justify-content:center;font-size:24px;">' + esc(state.avatar) + "</div>" +
+              '<div style="min-width:0;flex:1;">' +
+                '<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;"><span style="font-weight:800;font-size:15px;">' + esc(state.profileName) + "</span>" + (state.tgUsername ? '<span class="badge">' + esc(state.tgUsername) + "</span>" : "") + "</div>" +
+                '<div style="margin-top:4px;"><span class="badge ' + (isCloud ? "green" : "") + '">' + (isCloud ? "☁️ " : "💾 ") + esc(syncStatus) + "</span></div>" +
+              "</div>" +
+            "</div>" +
+            '<label class="form-lbl" for="profileNameInp">Имя</label>' +
+            '<input id="profileNameInp" class="form-inp" value="' + esc(state.profileName) + '" maxlength="28" />' +
+            '<div class="avatar-grid">' +
+              avatars.map((a) => '<button type="button" class="avatar-btn ' + (state.avatar === a ? "active" : "") + '" data-action="set-avatar" data-val="' + a + '">' + a + "</button>").join("") +
+            "</div>" +
+          "</div>" +
+
+          '<div class="sec-lbl">Прогресс и цель дня</div>' +
+          '<div class="ios-list" style="padding:14px;">' +
+            '<div style="display:flex;align-items:center;gap:14px;margin-bottom:12px;">' +
+              '<svg width="78" height="78" viewBox="0 0 88 88" style="transform:rotate(-90deg);flex-shrink:0;"><circle cx="44" cy="44" r="36" fill="none" stroke="var(--surface-2)" stroke-width="8"/><circle cx="44" cy="44" r="36" fill="none" stroke="var(--green)" stroke-width="8" stroke-linecap="round" stroke-dasharray="' + circ.toFixed(1) + '" stroke-dashoffset="' + (circ * (1 - pct)).toFixed(1) + '"/></svg>' +
+              '<div><div class="tabular" style="font-size:20px;font-weight:800;">' + cnt + " / " + g + '</div><div style="font-size:12px;color:var(--muted);">Выучено: <strong>' + totalLearned + "</strong> · Серия: 🔥" + calcStreak() + " · Рекорд: ⚡️" + state.bestCombo + "</div></div>" +
+            "</div>" +
+            '<div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;">' +
+              [10,15,20,30].map((v) => '<button type="button" class="' + (g === v ? "btn-primary" : "btn-secondary") + '" style="padding:8px 4px;font-size:13px;" data-action="set-goal" data-val="' + v + '">' + v + "</button>").join("") +
+            "</div>" +
+          "</div>" +
+
+          '<div class="sec-lbl">Оформление и отклик</div>' +
+          '<div class="ios-list">' +
+            '<div class="ios-row"><span>UI-звуки</span><label class="ios-switch"><input type="checkbox" id="sfxToggle" ' + (state.sfx ? "checked" : "") + '/><span class="ios-slider"></span></label></div>' +
+            '<div class="ios-row"><span>Виброотдача (Haptics)</span><label class="ios-switch"><input type="checkbox" id="hapticToggle" ' + (state.haptics ? "checked" : "") + '/><span class="ios-slider"></span></label></div>' +
+            '<div class="ios-row"><span>Тёмная тема</span><label class="ios-switch"><input type="checkbox" id="themeToggle" ' + (state.theme === "dark" ? "checked" : "") + '/><span class="ios-slider"></span></label></div>' +
+          "</div>" +
+
+          '<div class="sec-lbl">Автодиагностика</div>' +
+          '<div class="ios-list" style="padding:12px;">' +
+            '<div style="display:flex;gap:8px;">' +
+              '<button type="button" class="btn-primary" style="flex:1;" data-action="run-diag">Проверить приложение</button>' +
+              '<button type="button" class="btn-secondary" data-action="copy-diag">Скопировать отчёт</button>' +
+            "</div>" +
+            diagHtml +
+          "</div>" +
+
+          (state.confirmReset
+            ? '<div style="display:flex;gap:8px;margin-top:8px;"><button type="button" class="btn-secondary" style="flex:1;" data-action="reset-cancel">Отмена</button><button type="button" class="btn-danger" style="flex:1;" data-action="reset-confirm">Точно сбросить?</button></div>'
+            : '<button type="button" class="btn-danger" style="width:100%;margin-top:8px;" data-action="reset-ask">Сбросить прогресс</button>');
+      }
+
+      function runDiagnostics() {
+        const checks = [];
+        // 1. Geometry & Overlaps
+        const hdr = document.getElementById("topHeaderInner");
+        const overlaps = [];
+        if (hdr) {
+          const kids = Array.from(hdr.children).map((el) => ({ id: el.id || el.className, r: el.getBoundingClientRect() }));
+          for (let i = 0; i < kids.length; i++) {
+            for (let j = i + 1; j < kids.length; j++) {
+              const a = kids[i].r, b = kids[j].r;
+              if (a.left < b.right - 1 && a.right > b.left + 1 && a.top < b.bottom - 1 && a.bottom > b.top + 1) {
+                overlaps.push(kids[i].id + " ↔ " + kids[j].id);
+              }
+            }
+          }
+        }
+        const overflow = document.documentElement.scrollWidth > window.innerWidth + 1;
+        const offenders = [];
+        if (overflow) {
+          document.querySelectorAll("body *").forEach((el) => {
+            const r = el.getBoundingClientRect();
+            if (r.width > 0 && r.right > window.innerWidth + 2 && offenders.length < 4) {
+              offenders.push((el.id ? "#" + el.id : el.tagName.toLowerCase()) + "(+" + Math.round(r.right - window.innerWidth) + "px)");
+            }
+          });
+        }
+        const nav = document.getElementById("floatingTabbar");
+        const navVisible = Boolean(nav && nav.getBoundingClientRect().height > 30);
+        checks.push({
+          ok: !overlaps.length && !overflow && navVisible,
+          title: "Геометрия и наложения",
+          detail: !overlaps.length && !overflow && navVisible
+            ? "Ширина " + document.documentElement.scrollWidth + "px ≤ " + window.innerWidth + "px, наложений нет, нижняя панель видна."
+            : (overflow ? "Переполнение: " + document.documentElement.scrollWidth + "px > " + window.innerWidth + "px (" + offenders.join(", ") + "). " : "") + (overlaps.length ? "Наложения: " + overlaps.join(", ") : ""),
+        });
+
+        // 2. DOM & Buttons Integrity (dry-render all 5 tabs)
+        const prevTab = state.tab;
+        let dryErrors = 0;
+        ["cards","listening","practice","daily","dictionary"].forEach((t) => {
+          try { RENDERERS[t](); } catch (e) { dryErrors++; }
+        });
+        RENDERERS[prevTab]();
+        const actionEls = Array.from(document.querySelectorAll("[data-action]"));
+        const missing = [...new Set(actionEls.map((el) => el.dataset.action).filter((a) => typeof ACTIONS[a] !== "function"))];
+        checks.push({
+          ok: !missing.length && dryErrors === 0,
+          title: "Целостность DOM и кнопок",
+          detail: !missing.length && dryErrors === 0
+            ? "Все " + actionEls.length + " кнопок привязаны, все 5 разделов отрендерены без сбоев."
+            : "Проблемы: " + (missing.length ? "нет ACTIONS: " + missing.join(", ") : "ошибок рендера: " + dryErrors),
+        });
+
+        // 3. Modules
+        const ls = SafeStorage.healthy(), au = SoundEngine.supported(), sp = SpeechManager.supported(), vn = SpeechManager.enVoices().length;
+        checks.push({
+          ok: ls && au && sp,
+          title: "Модули (Память, Звук, Речь)",
+          detail: "Storage: " + (ls ? "OK" : "RAM") + " · WebAudio: " + (au ? "OK" : "нет") + " · Speech: " + (sp ? "OK (" + vn + " EN)" : "нет"),
+        });
+
+        // 4. Telegram Mini App & Cloud
+        const tgActive = TelegramBridge.isActive();
+        checks.push({
+          ok: true,
+          title: "Telegram Mini App & Облако",
+          detail: tgActive
+            ? "TG активен (" + TelegramBridge.platform() + " v" + TelegramBridge.version() + ") · Cloud: " + (TelegramBridge.hasCloudStorage() ? "OK" : "нет") + " · Haptics: " + (TelegramBridge.hasHaptics() ? "OK" : "нет") + " · SwipeLock: " + (TelegramBridge.isVerticalSwipesLocked() ? "OK" : "нет")
+            : "Режим браузера (вне Telegram) · Локальное сохранение активно.",
+        });
+
+        // 5. Databases
+        const dataOk = state.cards.length >= 32 && DAILY_WORDS.length === 64 && COMMENTS.length === 12 && BUILDER.length === 16;
+        checks.push({
+          ok: dataOk,
+          title: "Базы данных",
+          detail: "Карточек: " + state.cards.length + " · Слов дня: " + DAILY_WORDS.length + " · Комментариев: " + COMMENTS.length + " · Конструктор: " + BUILDER.length,
+        });
+
+        // 6. Error Log
+        checks.push({
+          ok: ErrorGuard.errors.length === 0,
+          title: "Журнал сбоев",
+          detail: ErrorGuard.errors.length === 0
+            ? "Ошибок за сессию: 0."
+            : "Ошибок: " + ErrorGuard.errors.length + " (" + ErrorGuard.errors[ErrorGuard.errors.length - 1].msg + ")",
+        });
+
+        state.diagResults = { time: new Date().toLocaleTimeString(), checks };
+        renderSettings();
+        showToast(checks.every((c) => c.ok) ? "Все 6 проверок пройдены ✅" : "Диагностика завершена");
+      }
+
+      function copyDiagReport() {
+        if (!state.diagResults) runDiagnostics();
+        const text = [
+          "=== EH Diagnostic Report ===",
+          "Time: " + state.diagResults.time,
+          "Viewport: " + window.innerWidth + "x" + window.innerHeight + " (DPR " + (window.devicePixelRatio || 1) + ")",
+          "Theme: " + state.theme + " | Tab: " + state.tab + " | TG: " + (TelegramBridge.isActive() ? TelegramBridge.platform() : "browser"),
+          ...state.diagResults.checks.map((c) => (c.ok ? "[OK] " : "[ERR] ") + c.title + ": " + c.detail),
+        ].join("\n");
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.cssText = "position:fixed;top:-9999px;left:-9999px;";
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand("copy"); showToast("Отчёт скопирован"); }
+        catch (e) { showToast("Не удалось скопировать"); }
+        document.body.removeChild(ta);
+      }
+
+      function renderSearch() {
+        const inp = document.getElementById("searchInput");
+        const box = document.getElementById("searchResults");
+        if (!inp || !box) return;
+        const q = inp.value.trim().toLowerCase();
+        if (!q) {
+          box.innerHTML = '<div style="padding:18px;text-align:center;color:var(--muted);font-size:13px;">Введите слово для поиска по колодам и 64 словам дня.</div>';
+          return;
+        }
+        const res = [
+          ...state.cards.filter((c) => c.en.toLowerCase().includes(q) || c.ru.toLowerCase().includes(q)).map((c) => ({ en: c.en, ru: c.ru, tag: deckName(c.deck), kind: "card", id: c.id })),
+          ...DAILY_WORDS.filter((w) => w.en.toLowerCase().includes(q) || w.ru.toLowerCase().includes(q)).map((w) => ({ en: w.en, ru: w.ru, tag: "Слова дня · " + DAILY_CATS[w.c], kind: "daily", id: w.id })),
+        ];
+        box.innerHTML = res.length
+          ? '<div class="ios-list" style="margin:0;">' + res.slice(0, 20).map((r) =>
+              '<div class="ios-row">' +
+                '<div style="min-width:0;flex:1;"><div><strong>' + esc(r.en) + '</strong> <span class="badge">' + esc(r.tag) + '</span></div><div style="font-size:12.5px;color:var(--muted);">' + esc(r.ru) + "</div></div>" +
+                '<div style="display:flex;gap:6px;align-items:center;">' +
+                  (r.kind === "card" ? '<button type="button" class="btn-tint" style="padding:5px 8px;font-size:11.5px;" data-action="search-open-card" data-id="' + esc(r.id) + '">Открыть</button>' : "") +
+                  '<button type="button" class="audio-btn sm" data-action="' + (r.kind === "card" ? "speak-card" : "speak-daily") + '" data-id="' + esc(r.id) + '" data-val="en" aria-label="Озвучить">' + SPEAKER_SVG + "</button>" +
+                "</div>" +
+              "</div>"
+            ).join("") + "</div>"
+          : '<div style="padding:18px;text-align:center;color:var(--muted);">Ничего не найдено</div>';
+      }
+
+      /* =======================================================================
+         16. TAB ROUTER & UNIFIED ACTIONS REGISTRY
+         ======================================================================= */
+      const RENDERERS = {
+        cards: () => renderCards(false),
+        listening: renderListening,
+        practice: renderPractice,
+        daily: renderDaily,
+        dictionary: renderDictionary,
+      };
+
+      function renderTab(t) {
+        const fn = RENDERERS[t];
+        if (fn) safeRun("render:" + t, fn);
+      }
+
+      function switchTab(t) {
+        state.tab = t;
+        document.body.setAttribute("data-tab", t);
+        document.querySelectorAll(".tab-btn").forEach((b) => b.classList.toggle("active", b.dataset.tab === t));
+        document.querySelectorAll(".tab-panel").forEach((p) => p.classList.toggle("active", p.id === "panel-" + t));
+        renderTab(t);
+      }
+
+      const ACTIONS = {
+        "switch-tab": (el) => { SoundEngine.tap(); HapticEngine.selection(); switchTab(el.dataset.tab); },
+        "show-progress-toast": () => { SoundEngine.tap(); HapticEngine.selection(); showToast("Сегодня: " + todayCount() + "/" + state.goal + " · Серия: 🔥 " + calcStreak()); },
+        "open-search": () => { renderSearch(); openModal("modal-search"); SoundEngine.pop(); HapticEngine.selection(); setTimeout(() => { const i = document.getElementById("searchInput"); if (i) i.focus(); }, 40); },
+        "open-settings": () => { state.confirmReset = false; renderSettings(); openModal("modal-settings"); SoundEngine.pop(); HapticEngine.selection(); },
+        "open-add": () => { openModal("modal-add"); SoundEngine.pop(); HapticEngine.selection(); setTimeout(() => { const i = document.getElementById("inEn"); if (i) i.focus(); }, 40); },
+        "close-modal": (el) => { closeModal(el.dataset.val); SoundEngine.pop(); },
+
+        "search-open-card": (el) => {
+          const c = state.cards.find((x) => x.id === el.dataset.id);
+          if (!c) return;
+          state.cDeck = c.deck; state.cHideLearned = false; state.cOrder = null; state.cFlipped = false;
+          const chk = document.getElementById("hideLearnedChk"); if (chk) chk.checked = false;
+          const list = getDeckCards();
+          state.cIdx = Math.max(0, list.findIndex((x) => x.id === c.id));
+          closeModal("modal-search"); switchTab("cards"); SoundEngine.tap(); HapticEngine.selection();
+        },
+
+        "select-deck": (el) => { SoundEngine.tap(); HapticEngine.selection(); state.cDeck = el.dataset.val; state.cIdx = 0; state.cFlipped = false; state.cOrder = null; renderCards(true); },
+        "cards-shuffle": () => { SoundEngine.tap(); HapticEngine.impact("light"); state.cOrder = state.cards.filter((c) => c.deck === state.cDeck).map((c) => c.id).sort(() => Math.random() - 0.5); state.cIdx = 0; state.cFlipped = false; renderCards(true); showToast("Карточки перемешаны"); },
+        "toggle-focus": () => { toggleFocus(); },
+        "toggle-speed": (el, e) => { e.stopPropagation(); SoundEngine.tap(); HapticEngine.selection(); state.speechRate = state.speechRate === 1 ? 0.75 : 1.0; renderCards(false); showToast("Скорость озвучки: " + (state.speechRate === 1 ? "1×" : "0.75×")); },
+        "card-flip": () => { flipCard(); },
+        "card-repeat": () => { answerCard(false, true); },
+        "card-known": () => { answerCard(true, true); },
+
+        "speak-card": (el, e) => { e.stopPropagation(); const c = state.cards.find((x) => x.id === el.dataset.id); if (c) SpeechManager.speak(el.dataset.val === "ex" ? c.exEn : c.en, { btn: el }); },
+        "speak-daily": (el, e) => { e.stopPropagation(); const w = DAILY_WORDS.find((x) => x.id === el.dataset.id); if (w) SpeechManager.speak(w.en, { btn: el }); },
+
+        "listen-play": () => { HapticEngine.impact("light"); playListen(); },
+        "listen-speed": () => { SoundEngine.tap(); HapticEngine.selection(); state.speechRate = state.speechRate === 1 ? 0.75 : 1.0; renderListening(); playListen(); },
+        "listen-hint": () => { SoundEngine.tap(); HapticEngine.selection(); state.lHint = !state.lHint; renderListening(); },
+        "listen-opt": (el) => {
+          if (state.lAns || !state.lCard) return;
+          state.lAns = true; state.lSel = el.dataset.id; state.lTotal++;
+          const ok = state.lSel === state.lCard.id;
+          if (ok) state.lScore++;
+          recordProgress(ok);
+          renderListening();
+        },
+        "listen-next": () => { HapticEngine.selection(); nextListen(true); },
+
+        "practice-sub": (el) => { SoundEngine.tap(); HapticEngine.selection(); state.practiceSub = el.dataset.val; renderPractice(); },
+        "cm-opt": (el) => {
+          if (state.cmAns) return;
+          const q = COMMENTS[state.cmIdx];
+          state.cmAns = true; state.cmSel = el.dataset.val;
+          const ok = state.cmSel === q.a;
+          if (ok) state.cmScore++;
+          recordProgress(ok);
+          renderPractice();
+        },
+        "cm-next": () => {
+          if (state.cmIdx + 1 >= COMMENTS.length) state.cmDone = true;
+          else { state.cmIdx++; state.cmAns = false; state.cmSel = null; }
+          renderPractice();
+        },
+        "cm-restart": () => { SoundEngine.tap(); state.cmIdx = 0; state.cmScore = 0; state.cmAns = false; state.cmSel = null; state.cmDone = false; renderPractice(); },
+
+        "b-pick": (el) => {
+          if (state.bChecked) return;
+          const b = state.bBank.find((x) => x.id === Number(el.dataset.id));
+          if (b && !b.used) { SoundEngine.tap(); HapticEngine.selection(); b.used = true; state.bSel.push(b); renderPractice(); }
+        },
+        "b-rem": (el) => {
+          if (state.bChecked) return;
+          const rm = state.bSel.splice(Number(el.dataset.val), 1)[0];
+          if (rm) { SoundEngine.pop(); HapticEngine.selection(); rm.used = false; renderPractice(); }
+        },
+        "b-reset": () => { SoundEngine.pop(); state.bBank.forEach((b) => { b.used = false; }); state.bSel = []; renderPractice(); },
+        "b-hint": () => {
+          if (state.bChecked) return;
+          const item = BUILDER[state.bIdx % BUILDER.length];
+          const nextWord = item.tok[state.bSel.length];
+          const chip = state.bBank.find((b) => !b.used && b.t === nextWord);
+          if (chip) { SoundEngine.tap(); HapticEngine.selection(); chip.used = true; state.bSel.push(chip); renderPractice(); }
+        },
+        "b-check": () => {
+          const item = BUILDER[state.bIdx % BUILDER.length], full = item.tok.join(" ");
+          state.bChecked = true; state.bOk = state.bSel.map((x) => x.t).join(" ") === full;
+          recordProgress(state.bOk);
+          if (state.bOk) SpeechManager.speak(full);
+          renderPractice();
+        },
+        "b-speak": (el) => { const item = BUILDER[state.bIdx % BUILDER.length]; if (item) SpeechManager.speak(item.tok.join(" "), { btn: el }); },
+        "b-next": () => { state.bIdx++; loadBuilder(); renderPractice(); },
+
+        "d-cat": (el) => { SoundEngine.tap(); HapticEngine.selection(); state.dCat = el.dataset.val; renderDaily(); },
+        "daily-to-deck": (el) => {
+          const w = DAILY_WORDS.find((x) => x.id === el.dataset.id);
+          if (!w) return;
+          state.cards.unshift({ id: "u_" + Date.now(), deck: "custom", en: w.en, ipa: w.ipa, ru: w.ru, exEn: "", exRu: "", learned: false, custom: true });
+          saveState(); SoundEngine.success(); HapticEngine.notify("success"); renderDaily(); showToast("Добавлено в «Мои слова»");
+        },
+        "dq-toggle": () => {
+          SoundEngine.tap(); HapticEngine.selection();
+          state.dQuiz = !state.dQuiz;
+          if (state.dQuiz) startDailyQuiz();
+          renderDaily();
+        },
+        "dq-opt": (el) => {
+          if (state.dQAns) return;
+          const q = state.dQPool[state.dQIdx];
+          state.dQAns = true; state.dQSel = el.dataset.id;
+          const ok = state.dQSel === q.id;
+          if (ok) state.dQScore++;
+          recordProgress(ok);
+          renderDaily();
+        },
+        "dq-next": () => {
+          if (state.dQIdx + 1 >= state.dQPool.length) state.dQDone = true;
+          else { state.dQIdx++; prepDailyQuiz(); }
+          renderDaily();
+        },
+
+        "dict-sub": (el) => { SoundEngine.tap(); HapticEngine.selection(); state.dictSub = el.dataset.val; renderDictionary(); },
+        "v-filter": (el) => { SoundEngine.tap(); HapticEngine.selection(); state.vFilter = el.dataset.val; renderDictionary(); },
+        "v-toggle": (el) => {
+          const c = state.cards.find((x) => x.id === el.dataset.id);
+          if (c) { c.learned = !c.learned; saveState(); SoundEngine.tap(); HapticEngine.selection(); renderDictionary(); }
+        },
+        "v-del": (el) => {
+          state.cards = state.cards.filter((x) => x.id !== el.dataset.id);
+          saveState(); SoundEngine.pop(); HapticEngine.impact("light"); renderDictionary(); showToast("Слово удалено");
+        },
+
+        "set-avatar": (el) => { state.avatar = el.dataset.val; saveState(); renderSettings(); SoundEngine.tap(); HapticEngine.selection(); },
+        "set-goal": (el) => { state.goal = Number(el.dataset.val); saveState(); updateHeader(); renderSettings(); SoundEngine.tap(); HapticEngine.selection(); },
+        "run-diag": () => { SoundEngine.tap(); HapticEngine.selection(); runDiagnostics(); },
+        "copy-diag": () => { SoundEngine.tap(); HapticEngine.selection(); copyDiagReport(); },
+        "reset-ask": () => { state.confirmReset = true; renderSettings(); SoundEngine.tap(); HapticEngine.impact("medium"); },
+        "reset-cancel": () => { state.confirmReset = false; renderSettings(); SoundEngine.tap(); },
+        "reset-confirm": () => {
+          state.cards.forEach((c) => { c.learned = false; });
+          state.combo = 0; state.bestCombo = 0; state.days = {}; state.confirmReset = false;
+          saveState(); updateHeader(); renderSettings(); renderTab(state.tab);
+          SoundEngine.pop(); HapticEngine.notify("warning"); showToast("Прогресс сброшен");
+        },
+      };
+
+      /* =======================================================================
+         17. EVENTS, LIVE SWIPES, DESKTOP TILT & INIT
+         ======================================================================= */
+      function bindEvents() {
+        document.addEventListener("click", (e) => {
+          safeRun("click", () => {
+            if (e.target.classList && e.target.classList.contains("modal-overlay")) {
+              closeAllModals(); SoundEngine.pop(); return;
+            }
+            const btn = e.target.closest("[data-action]");
+            if (!btn) return;
+            const fn = ACTIONS[btn.dataset.action];
+            if (typeof fn === "function") fn(btn, e);
+          });
+        });
+
+        document.addEventListener("change", (e) => {
+          safeRun("change", () => {
+            if (e.target.id === "hideLearnedChk") {
+              state.cHideLearned = e.target.checked; state.cIdx = 0; state.cFlipped = false; renderCards(false);
+            } else if (e.target.id === "sfxToggle") {
+              state.sfx = e.target.checked; saveState(); if (state.sfx) SoundEngine.tap();
+            } else if (e.target.id === "hapticToggle") {
+              state.haptics = e.target.checked; saveState(); if (state.haptics) HapticEngine.selection();
+            } else if (e.target.id === "themeToggle") {
+              state.theme = e.target.checked ? "dark" : "light"; saveState(); updateHeader(); SoundEngine.tap(); HapticEngine.selection();
+            }
+          });
+        });
+
+        document.addEventListener("input", (e) => {
+          safeRun("input", () => {
+            if (e.target.id === "searchInput") renderSearch();
+            else if (e.target.id === "dictSearchInp") {
+              state.vSearch = e.target.value;
+              const pos = e.target.selectionStart;
+              renderDictionary();
+              const inp = document.getElementById("dictSearchInp");
+              if (inp) { inp.focus(); try { inp.setSelectionRange(pos, pos); } catch (err) {} }
+            } else if (e.target.id === "profileNameInp") {
+              state.profileName = e.target.value.trim() || "Ваш профиль";
+              state.customName = true;
+              saveState();
+            }
+          });
+        });
+
+        const form = document.getElementById("addWordForm");
+        if (form) {
+          form.addEventListener("submit", (e) => {
+            e.preventDefault();
+            safeRun("addWord", () => {
+              const en = document.getElementById("inEn").value.trim();
+              const ru = document.getElementById("inRu").value.trim();
+              const ipa = document.getElementById("inIpa").value.trim();
+              const exEn = document.getElementById("inExEn").value.trim();
+              if (!en || !ru) return;
+              state.cards.unshift({ id: "u_" + Date.now(), deck: "custom", en, ipa, ru, exEn, exRu: "", learned: false, custom: true });
+              saveState(); form.reset(); closeModal("modal-add"); SoundEngine.success(); HapticEngine.notify("success");
+              state.cDeck = "custom"; state.cIdx = 0; state.cFlipped = false;
+              switchTab("cards"); showToast("Слово добавлено в «Мои слова»");
+            });
+          });
+        }
+
+        // Live Touch & Pointer Swipe Gestures on Flashcard
+        const stage = document.getElementById("cardStage");
+        if (stage) {
+          let sw = { active: false, drag: false, id: null, sx: 0, sy: 0, dx: 0, ticked: false };
+
+          function resetSwipe(wrap) {
+            if (!wrap) return;
+            wrap.classList.remove("dragging");
+            wrap.style.transform = ""; wrap.style.opacity = "";
+            const sr = document.getElementById("stampRight"), sl = document.getElementById("stampLeft");
+            if (sr) sr.style.opacity = "0";
+            if (sl) sl.style.opacity = "0";
+            wrap.querySelectorAll(".card-face").forEach((f) => { f.style.boxShadow = ""; });
+          }
+
+          stage.addEventListener("pointerdown", (e) => {
+            if ((e.button !== 0 && e.pointerType === "mouse") || e.target.closest("button")) return;
+            const scene = e.target.closest("#cardScene");
+            if (!scene) return;
+            sw = { active: true, drag: false, id: e.pointerId, sx: e.clientX, sy: e.clientY, dx: 0, ticked: false };
+            try { scene.setPointerCapture(e.pointerId); } catch (err) {}
+          });
+
+          stage.addEventListener("pointermove", (e) => {
+            if (!sw.active || e.pointerId !== sw.id) return;
+            const dx = e.clientX - sw.sx, dy = e.clientY - sw.sy;
+            if (!sw.drag) {
+              if (Math.abs(dy) > 14 && Math.abs(dy) > Math.abs(dx)) { sw.active = false; return; }
+              if (Math.abs(dx) > 10) sw.drag = true; else return;
+            }
+            sw.dx = dx;
+            const wrap = document.getElementById("cardSwipeWrap");
+            if (!wrap) return;
+            wrap.classList.add("dragging");
+            wrap.style.transform = "translate3d(" + dx.toFixed(1) + "px," + (dy * 0.14).toFixed(1) + "px,0) rotate(" + (dx * 0.045).toFixed(2) + "deg)";
+            const p = Math.min(1, Math.abs(dx) / 75);
+            if (p >= 1 && !sw.ticked) { sw.ticked = true; HapticEngine.selection(); }
+            else if (p < 0.85 && sw.ticked) { sw.ticked = false; }
+
+            const sr = document.getElementById("stampRight"), sl = document.getElementById("stampLeft");
+            if (dx > 0) {
+              if (sr) sr.style.opacity = p.toFixed(2);
+              if (sl) sl.style.opacity = "0";
+              wrap.querySelectorAll(".card-face").forEach((f) => { f.style.boxShadow = "0 12px 30px rgba(48, 209, 88, " + (p * 0.36).toFixed(2) + ")"; });
+            } else {
+              if (sl) sl.style.opacity = p.toFixed(2);
+              if (sr) sr.style.opacity = "0";
+              wrap.querySelectorAll(".card-face").forEach((f) => { f.style.boxShadow = "0 12px 30px rgba(255, 159, 10, " + (p * 0.36).toFixed(2) + ")"; });
+            }
+          });
+
+          function endSwipe(e) {
+            if (!sw.active || e.pointerId !== sw.id) return;
+            const wasDrag = sw.drag, dx = sw.dx;
+            sw.active = false; sw.drag = false;
+            const wrap = document.getElementById("cardSwipeWrap");
+            if (!wasDrag) { flipCard(); return; }
+            if (Math.abs(dx) >= 75) {
+              const known = dx > 0;
+              HapticEngine.impact("medium");
+              if (wrap) {
+                wrap.classList.remove("dragging");
+                wrap.style.transform = "translate3d(" + (known ? "125%" : "-125%") + ", 20px, 0) rotate(" + (known ? "16deg" : "-16deg") + ")";
+                wrap.style.opacity = "0";
+              }
+              setTimeout(() => answerCard(known, true), 180);
+            } else {
+              resetSwipe(wrap);
+            }
+          }
+
+          stage.addEventListener("pointerup", endSwipe);
+          stage.addEventListener("pointercancel", (e) => {
+            if (!sw.active || e.pointerId !== sw.id) return;
+            sw.active = false; sw.drag = false;
+            resetSwipe(document.getElementById("cardSwipeWrap"));
+          });
+
+          // Desktop-only Apple Card subtle 3D tilt + glare
+          if (window.matchMedia && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+            stage.addEventListener("pointermove", (e) => {
+              if (e.pointerType !== "mouse" || sw.drag) return;
+              const scene = e.target.closest("#cardScene"), tilt = document.getElementById("cardTilt");
+              if (!scene || !tilt) return;
+              const r = scene.getBoundingClientRect();
+              const px = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width));
+              const py = Math.max(0, Math.min(1, (e.clientY - r.top) / r.height));
+              tilt.classList.add("tilting");
+              tilt.style.setProperty("--gx", (px * 100).toFixed(1) + "%");
+              tilt.style.setProperty("--gy", (py * 100).toFixed(1) + "%");
+              tilt.style.transform = "rotateX(" + ((0.5 - py) * 10).toFixed(2) + "deg) rotateY(" + ((px - 0.5) * 12).toFixed(2) + "deg)";
+            });
+            stage.addEventListener("pointerleave", () => {
+              const tilt = document.getElementById("cardTilt");
+              if (tilt) { tilt.classList.remove("tilting"); tilt.style.transform = ""; }
+            });
+          }
+        }
+
+        // Keyboard shortcuts
+        document.addEventListener("keydown", (e) => {
+          safeRun("keydown", () => {
+            if (e.key === "Escape") {
+              if (isModalOpen()) { closeAllModals(); SoundEngine.pop(); return; }
+              if (state.focus) { toggleFocus(false); return; }
+            }
+            if (isModalOpen()) return;
+            const tag = document.activeElement && document.activeElement.tagName;
+            if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+            if (state.tab === "cards") {
+              if (e.code === "Space") { e.preventDefault(); flipCard(); }
+              else if (e.code === "ArrowRight") { e.preventDefault(); answerCard(true, true); }
+              else if (e.code === "ArrowLeft") { e.preventDefault(); answerCard(false, true); }
+              else if (e.code === "KeyF") { e.preventDefault(); toggleFocus(); }
+            }
+          });
+        });
+      }
+
+      function init() {
+        safeRun("init", () => {
+          generateAppleTouchIcon();
+          TelegramBridge.init();
+          loadState();
+          updateHeader();
+          bindEvents();
+          switchTab("cards");
+          CloudSync.hydrate((updated) => {
+            if (updated) {
+              applyTelegramUser();
+              updateHeader();
+              renderTab(state.tab);
+            }
+          });
+        });
+      }
+
+      if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+      else init();
+    })();
+  </script>
+</body>
+</html>
